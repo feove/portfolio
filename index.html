@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Léo Sibour — Software engineering portfolio</title>
+    <meta
+      name="description"
+      content="Software projects, work experience and education of Léo Sibour, a French computer science student at EPITA."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="projects.js"></script>
+    <script defer src="locales.js"></script>
+    <script defer src="preferences.js"></script>
+    <script defer src="views.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <div class="brand">
+          <a href="https://www.epita.fr/" target="_blank" rel="noopener">
+            <img src="media/epita.webp" alt="EPITA" width="48" />
+          </a>
+          <a href="https://github.com/feove" target="_blank" rel="noopener">
+            <img width="36" height="36" src="media/skull.jpg" alt="GitHub" />
+          </a>
+          <a href="#about">Léo Sibour</a>
+        </div>
+        <a href="#projects">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" />
+          </svg>
+        </a>
+        <a href="#experience">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h18v14H3z M8 7V4h8v3 M3 12q9 4 18 0 M12 13v3" />
+          </svg>
+        </a>
+        <a
+          href="https://github.com/feove"
+          title="GitHub"
+          aria-label="GitHub"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 22v-3q0-1 .8-2C4 16 3 13 3 10Q3 8 5 6Q4 4 5 2l4 2q3-1 6 0l4-2q1 2 0 4 2 2 2 4 0 6-7 7 .9 1 1 2v3 M9 20q-4 1-5-2l-2-1"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/l%C3%A9o-sibour-a57074278/"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg viewBox="0 0 24 24" class="linkedin" aria-hidden="true">
+            <path
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14M7.12 20.45H3.56V9h3.56zM22.22 0H1.77A1.76 1.76 0 0 0 0 1.73v20.54A1.76 1.76 0 0 0 1.77 24h20.45A1.77 1.77 0 0 0 24 22.27V1.73A1.77 1.77 0 0 0 22.22 0"
+            />
+          </svg>
+        </a>
+        <a class="cv" href="Leo-Sibour-CV.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+          </svg>
+          CV
+        </a>
+        <label class="locale">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+          </svg>
+          <select id="locale" aria-label="Language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">中文</option>
+          </select>
+        </label>
+        <button id="theme" type="button"></button>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="about">
+        <div class="banner">
+          <img
+            src="media/setup.webp"
+            alt="My Arch Linux desk with Brainix Runner running beside its source code"
+          />
+        </div>
+        <div class="identity">
+          <div class="portrait">
+            <img src="media/pp_pro.webp" alt="Léo Sibour" />
+            <span class="mask" aria-hidden="true"><img src="media/skull.png" alt="" /></span>
+          </div>
+          <div>
+            <h1>Léo Sibour</h1>
+            <div class="eyebrow">Software engineering · EPITA Lyon</div>
+          </div>
+        </div>
+        <div class="intro">
+          <p>
+            I’m a French engineering student at EPITA. I study AI and graph algorithms, and I build
+            backend services, Linux tools and games.
+          </p>
+          <p>
+            I studied in Dublin and I’m now an intern at the United Nations in Bangkok. I’m looking
+            for a six-month internship abroad starting in January 2028. I’m particularly interested
+            in China.
+          </p>
+        </div>
+      </section>
+      <section id="projects" tabindex="-1">
+        <div class="heading">
+          <h2>Projects</h2>
+          <output id="count" aria-live="polite"></output>
+        </div>
+        <div id="categories" role="group" aria-label="Project categories"></div>
+        <div id="posts"></div>
+      </section>
+      <section id="experience" tabindex="-1">
+        <h2>Experience &amp; education</h2>
+        <ol class="timeline">
+          <li>
+            <time>Started Sep 2026</time>
+            <div>
+              <h3>
+                <a target="_blank" rel="noopener" href="https://www.unescap.org/">
+                  <img alt="" src="media/un.webp" />
+                  <span>United Nations · Bangkok, Thailand ↗</span>
+                </a>
+              </h3>
+              <strong>Software engineering internship</strong>
+              <p>
+                I used AI-assisted tools to migrate legacy Java applications to Spring Boot. I also
+                built API endpoints and an administration interface for managing languages and their
+                default settings.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time>2025</time>
+            <div>
+              <h3>
+                <a target="_blank" rel="noopener" href="https://dorset.ie/">
+                  <img alt="" src="media/dorset.webp" />
+                  <span>Dorset College · Dublin, Ireland ↗</span>
+                </a>
+              </h3>
+              <strong>Erasmus exchange</strong>
+              <p>
+                I spent a semester studying computer science in English, including mobile
+                development and operating systems.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time>2023 – 2028 expected</time>
+            <div>
+              <h3>
+                <a target="_blank" rel="noopener" href="https://www.epita.fr/">
+                  <img alt="" src="media/epita.webp" />
+                  <span>EPITA · Lyon, France ↗</span>
+                </a>
+              </h3>
+              <strong>Engineering degree in computer science</strong>
+              <p>
+                I’m completing the Data Sciences and Artificial Intelligence with Graphs
+                specialization (SCIAg). Projects include a shell, an HTTP server and a neural
+                network for recognizing letters in word-search puzzles.
+              </p>
+            </div>
+          </li>
+          <li>
+            <time>2023</time>
+            <div>
+              <h3>
+                <a target="_blank" rel="noopener" href="https://www.chaussea.com/">
+                  <img alt="" src="media/chaussea.jpg" />
+                  <span>Chaussea · Valleroy, France ↗</span>
+                </a>
+              </h3>
+              <strong>Software development internship</strong>
+              <p>
+                I joined the IT department for an introduction to application development with
+                WinDev.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="motto">
+          <p></p>
+          <cite>Eames · Inception (2010)</cite>
+        </div>
+        <div class="contacts">
+          <b></b>
+          <a href="mailto:leo.sibour@outlook.com">leo.sibour@outlook.com</a>
+          <a href="https://github.com/feove" target="_blank" rel="noopener">GitHub ↗</a>
+          <a
+            href="https://www.linkedin.com/in/l%C3%A9o-sibour-a57074278/"
+            target="_blank"
+            rel="noopener"
+          >
+            LinkedIn ↗
+          </a>
+          <a href="Leo-Sibour-CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+        </div>
+        <button class="sprite" type="button" aria-label="You found me!">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path fill="#94e4b9" d="M7 7H17V21H7Z" />
+            <path fill="#fda654" d="M7 12H17V21H7Z" />
+            <path
+              d="M8 2h2v4h4V2h2v4h2v3h2v2h-2v2h4v2h-4v2h2v2h-2v3H6v-3H4v-2h2v-2H2v-2h4v-2H4V9h2V6h2V2Zm8 6H8v3h8V8Zm-5 5H8v7h3v-7Zm2 7h3v-7h-3v7ZM4 9H2V7h2v2Zm0 10v2H2v-2h2Zm16 0h2v2h-2v-2Zm0-10V7h2v2h-2Z"
+            />
+            <path class="eyes" d="M9 8h2v2H9zM13 8h2v2h-2z" />
+          </svg>
+          <span>You found me!</span>
+        </button>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="Close project">×</button></form>
+      <article></article>
+    </dialog>
+  </body>
+</html>
