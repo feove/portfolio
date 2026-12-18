@@ -8,26 +8,30 @@
       name="description"
       content="Software projects, work experience and education of Léo Sibour, a French computer science student at EPITA."
     />
-    <link rel="stylesheet" href="style.css?v=17" />
-    <script defer src="projects.js?v=17"></script>
-    <script defer src="locales.js?v=17"></script>
-    <script defer src="preferences.js?v=17"></script>
-    <script defer src="views.js?v=17"></script>
-    <script defer src="history.js?v=17"></script>
-    <script defer src="calendar.js?v=17"></script>
-    <script defer src="controls.js?v=17"></script>
-    <script defer src="app.js?v=17"></script>
+    <link rel="stylesheet" href="style.css?v=21" />
+    <script defer src="projects.js?v=21"></script>
+    <script defer src="locales.js?v=21"></script>
+    <script defer src="preferences.js?v=21"></script>
+    <script defer src="views.js?v=21"></script>
+    <script defer src="history.js?v=21"></script>
+    <script defer src="calendar.js?v=21"></script>
+    <script defer src="controls.js?v=21"></script>
+    <script defer src="assistant.js?v=21"></script>
+    <script defer src="chat.js?v=21"></script>
+    <script defer src="app.js?v=21"></script>
   </head>
   <body>
-    <header>
+    <header id="top" tabindex="-1">
       <nav class="wrap" aria-label="Main">
         <div class="brand">
-          <a href="https://www.epita.fr/" target="_blank" rel="noopener">
-            <img src="media/epita.webp" alt="EPITA" width="48" />
-          </a>
-          <a class="un" href="#experience" title="United Nations">
-            <img src="media/un.webp" width="39" alt="United Nations" />
-          </a>
+          <div class="institutions">
+            <a href="https://www.epita.fr/" target="_blank" rel="noopener">
+              <img src="media/epita.webp" alt="EPITA" width="48" />
+            </a>
+            <a class="un" href="#experience" title="United Nations">
+              <img src="media/un.webp" width="39" alt="United Nations" />
+            </a>
+          </div>
           <a class="avatar" href="https://github.com/feove" target="_blank" rel="noopener">
             <img width="52" height="52" src="media/skull.png" alt="GitHub" />
           </a>
@@ -122,8 +126,12 @@
             <span class="mask" aria-hidden="true"><img src="media/skull.png" alt="" /></span>
           </div>
           <div>
-            <h1>Léo Sibour</h1>
-            <div class="eyebrow">Software engineering · EPITA Lyon</div>
+            <div class="profile-heading"><h1>Léo Sibour</h1></div>
+            <div class="eyebrow">AI engineering · EPITA Lyon</div>
+            <a class="chat-link pixel" href="#chat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v14H10l-5 5v-5H2zM6 9h2m3 0h2m3 0h2"/></svg>
+              <span>Ask me anything</span>
+            </a>
           </div>
         </div>
         <div class="intro">
@@ -137,30 +145,6 @@
             in China.
           </p>
         </div>
-      </section>
-      <div class="activity">
-        <div class="activity-head">
-          <a
-            href="https://github.com/feove"
-            target="_blank"
-            rel="noopener"
-            id="contribution-total"
-          ></a>
-          <div class="years"></div>
-        </div>
-        <div class="calendar-scroll"><div class="calendar"></div></div>
-        <div class="activity-foot">
-          <output id="day-info"></output>
-          <div class="legend"></div>
-        </div>
-      </div>
-      <section id="projects" tabindex="-1">
-        <div class="heading">
-          <h2>Projects</h2>
-          <output id="count" aria-live="polite"></output>
-        </div>
-        <div id="categories" role="group" aria-label="Project categories"></div>
-        <div id="posts"></div>
       </section>
       <section id="experience" tabindex="-1">
         <h2>Experience &amp; education</h2>
@@ -233,13 +217,76 @@
           </li>
         </ol>
       </section>
+      <div class="activity" id="activity">
+        <div class="activity-head">
+          <a
+            href="https://github.com/feove"
+            target="_blank"
+            rel="noopener"
+            id="contribution-total"
+          ></a>
+          <div class="years"></div>
+        </div>
+        <div class="calendar-scroll"><div class="calendar"></div></div>
+        <div class="activity-foot">
+          <output id="day-info"></output>
+          <div class="legend"></div>
+        </div>
+      </div>
+      <section id="projects" tabindex="-1">
+        <div class="heading">
+          <button class="pixel toggle" id="fold" aria-controls="collection" aria-expanded="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/><path d="M10 3v14"/></svg>
+          </button>
+          <h2>Projects</h2>
+          <output id="count" aria-live="polite"></output>
+        </div>
+        <div id="collection">
+          <div id="categories" role="group" aria-label="Project categories"></div>
+          <div id="posts"></div>
+        </div>
+      </section>
       <section id="me" tabindex="-1">
         <h2></h2>
-        <div class="album">
-          <svg viewBox="0 0 24 20" aria-hidden="true">
-            <path d="M2 5h5V2h10v3h5v13H2zM9 9h6v6H9zM18 8h2" />
-          </svg>
+        <figure class="album">
+          <video controls playsinline preload="none" poster="media/interview.webp" aria-labelledby="interview-caption">
+            <source src="media/treashunt-interview.mp4" type="video/mp4" />
+            <source src="media/treashunt-interview.webm" type="video/webm" />
+            <a href="media/treashunt-interview.mp4">Treashunt · MP4</a>
+          </video>
+          <figcaption>
+            <span id="interview-caption"></span>
+            <time datetime="PT58.6S">00:59</time>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="chat" tabindex="-1" aria-labelledby="chat-title">
+        <div class="chat-intro">
+          <h2 id="chat-title"></h2>
           <p></p>
+          <a href="mailto:leo.sibour@outlook.com">leo.sibour@outlook.com ↗</a>
+        </div>
+        <div class="console">
+          <div class="chat-top">
+            <img src="media/skull.png" alt="" width="34" height="34" />
+            <strong>Léo / AI</strong>
+            <button type="button" id="reset-chat">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v7h7M4 9a9 9 0 1 1 0 7"/></svg>
+              <span></span>
+            </button>
+          </div>
+          <div class="ai-controls">
+            <button type="button" id="load-model"></button>
+            <span id="model-state" role="status"></span>
+          </div>
+          <div id="messages" role="log" aria-live="polite" tabindex="0"></div>
+          <div id="suggestions"></div>
+          <form id="question">
+            <input type="text" maxlength="500" required autocomplete="off" />
+            <button class="pixel" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-8-8 8 8-8 8"/></svg>
+            </button>
+          </form>
         </div>
       </section>
     </main>
@@ -298,6 +345,11 @@
         </button>
       </div>
     </footer>
+    <a href="#top" class="pixel back-top">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <path fill="currentColor" stroke="none" d="M3 1h16v2H3zM9 5h4v2h2v2h2v2h2v3h-4v-2h-2v9H9v-9H7v2H3v-3h2V9h2V7h2z"/>
+      </svg>
+    </a>
     <dialog aria-labelledby="title">
       <form method="dialog"><button aria-label="Close project">×</button></form>
       <article></article>

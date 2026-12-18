@@ -1,16 +1,11 @@
 const messages = {
   me: { en: "Me", fr: "Moi", de: "Ich", zh: "我" },
+  backTop: { en: "Back to top", fr: "Retour en haut", de: "Nach oben", zh: "返回顶部" },
   album: {
-    en: "Photos and videos from work and conferences coming soon.",
-    fr: "Bientôt, des photos et vidéos de mon travail et des conférences auxquelles je participe.",
-    de: "Hier folgen bald Fotos und Videos aus meinem Arbeitsalltag und von Konferenzen.",
-    zh: "工作和参加会议时的照片与视频即将上线。",
-  },
-  artwork: {
-    en: "Includes illustrative summer cells",
-    fr: "Certaines cases estivales sont illustratives",
-    de: "Mit illustrativen Sommerfeldern",
-    zh: "含夏季示意方格",
+    en: "Treashunt · Interview at EPITA Strasbourg - 2024",
+    fr: "Treashunt · Extrait d’entretien en français - 2024",
+    de: "Treashunt · Interviewausschnitt auf Französisch - 2024",
+    zh: "Treashunt · 法语采访片段 - 2024",
   },
   closeImage: {
     en: "Close image",
@@ -73,10 +68,10 @@ const messages = {
     zh: "实习与教育经历",
   },
   subtitle: {
-    en: "Software engineering · EPITA Lyon",
-    fr: "Génie logiciel · EPITA Lyon",
-    de: "Softwareentwicklung · EPITA Lyon",
-    zh: "软件工程 · EPITA 里昂",
+    en: "AI engineering · EPITA Lyon",
+    fr: "Ingénierie IA · EPITA Lyon",
+    de: "KI-Engineering · EPITA Lyon",
+    zh: "人工智能工程 · EPITA 里昂",
   },
   intro: {
     en: "I’m a French engineering student at EPITA. I study AI and graph algorithms, and I build backend services, Linux tools and games.",

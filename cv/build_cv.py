@@ -227,8 +227,11 @@ repositories = {
 
 def project(x, y, item):
     name, date, stack, detail = item
-    end = text(x,y,name,11.4,"Bold",ink)
-    if name in repositories:
+    linked = name in repositories
+    if linked:
+        icon(x, y, "external", blue)
+    end = text(x + (16 if linked else 0), y, name, 11.4, "Bold", ink)
+    if linked:
         pdf.linkURL(repositories[name], (x-2, y-4, end+2, y+13), thickness=0)
     end = text(end+6,y,"/  "+date,9.4,"Body",grey)
     end = text(end+5,y,"·  "+stack,9.5,"Bold",colors["Projects"])

@@ -94,6 +94,51 @@ function selectCategory(category) {
   updateScrollbar();
 }
 
+const sections = [
+  ["projects", ".heading", "#collection"],
+  ["me", "h2", ".album"],
+  ["chat", ".chat-intro", ".console, .chat-intro p, .chat-intro a"]
+].map(([id, header, content]) => {
+  const section = get("#" + id);
+  const original = get("#fold");
+  const button = id === "projects" ? original : original.cloneNode(true);
+  button.id = id === "projects" ? "fold" : "fold-" + id;
+  const items = [...section.querySelectorAll(content)];
+  const ids = items.map((item, i) => item.id ||= id + "-part-" + i);
+  button.setAttribute("aria-controls", ids.join(" "));
+  if (id !== "projects") {
+    let host = section.querySelector(header);
+    if (header === "h2") {
+      const wrap = document.createElement("div");
+      wrap.className = "fold-title";
+      host.before(wrap);
+      wrap.append(host);
+      host = wrap;
+    }
+    host.prepend(button);
+  }
+
+  function setExpanded(open) {
+    section.classList.toggle("collapsed", !open);
+    if (!open && id === "me") get("#me video").pause();
+    for (const item of items) item.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    const label = open ? ["Collapse", "Replier", "Einklappen", "收起"] : ["Expand", "Déplier", "Ausklappen", "展开"];
+    const name = {projects:tr("projects"),me:tr("me"),chat:chatText("title")};
+    button.title = label[languages.indexOf(lang)] + " · " + name[id];
+    button.setAttribute("aria-label", button.title);
+  }
+  button.onclick = () => {
+    setExpanded(section.classList.contains("collapsed"));
+    updateScrollbar();
+  };
+  return {section, setExpanded};
+});
+
+function updateFold() {
+  for (const {section, setExpanded} of sections) setExpanded(!section.classList.contains("collapsed"));
+}
+
 translatePage();
 refreshHistory();
 
@@ -127,9 +172,10 @@ function scrollToSection(event) {
 
   event.preventDefault();
   stopSectionScroll();
+  sections.find(item => item.section === section)?.setExpanded(true);
 
   if (location.hash !== hash) history.pushState(null, "", hash);
-  section.focus({ preventScroll: true });
+  (hash === "#chat" ? get("#question input") : section).focus({ preventScroll: true });
 
   const start = window.scrollY;
   const limit = document.documentElement.scrollHeight - window.innerHeight;
@@ -152,10 +198,19 @@ function scrollToSection(event) {
   scrollFrame = requestAnimationFrame(tick);
 }
 
-document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+document.querySelectorAll('nav a[href^="#"], .chat-link, .back-top').forEach((link) => {
   link.addEventListener("click", scrollToSection);
 });
 
 for (const event of ["wheel", "touchstart", "keydown", "popstate"]) {
   window.addEventListener(event, stopSectionScroll, { passive: true });
 }
+
+const backTop = get(".back-top");
+
+function updateBackTop() {
+  backTop.classList.toggle("visible", window.scrollY > 320);
+}
+
+window.addEventListener("scroll", updateBackTop, { passive: true });
+updateBackTop();

@@ -73,13 +73,11 @@ function drawHistory() {
     const [count, level] = activityData[key] || [0, 0];
     total += count;
     const cell = document.createElement("i");
-    const accent = count ? 0 : summerLevel(date);
-    cell.dataset.level = accent || level;
+    cell.dataset.level = count ? level : summerLevel(date) || level;
     cell.style.gridColumn = col;
     cell.style.gridRow = date.getUTCDay() + 2;
     cell.title =
       calendarDate(date, { dateStyle: "medium" }) + " · " + count + " " + tr("contributions");
-    if (accent) cell.title += " · " + tr("artwork");
     cell.onpointerenter = () => (note.textContent = cell.title);
     cell.onclick = () => (note.textContent = cell.title);
     grid.append(cell);
@@ -87,12 +85,6 @@ function drawHistory() {
   grid.onpointerleave = reset;
   get("#contribution-total").textContent =
     total.toLocaleString(lang) + " " + tr("contributions") + " · " + selectedYear + " ↗";
-  get(".activity-head small")?.remove();
-  if (selectedYear === 2025) {
-    const label = document.createElement("small");
-    label.textContent = tr("artwork");
-    get("#contribution-total").after(label);
-  }
   get(".legend").innerHTML =
     tr("less") + [0, 1, 2, 3, 4].map((n) => `<i data-level="${n}"></i>`).join("") + tr("more");
   const scroller = get(".calendar-scroll");

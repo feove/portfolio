@@ -52,12 +52,17 @@ function setTheme(dark) {
 function translatePage() {
   document.documentElement.lang = lang;
   updateMenus();
+  updateFold();
+  setupChat();
+  const topLink = get(".back-top");
+  topLink.title = tr("backTop");
+  topLink.setAttribute("aria-label", topLink.title);
   const email = get("nav .email");
   email.title = tr("copyEmail");
   email.setAttribute("aria-label", email.title + " · " + email.querySelector("span").textContent);
   drawHistory();
   get("#locale").setAttribute("aria-label", tr("language"));
-  get("form button").setAttribute("aria-label", tr("close"));
+  get("dialog form button").setAttribute("aria-label", tr("close"));
   get(".sprite").setAttribute("aria-label", tr("found"));
   get("#categories").setAttribute("aria-label", tr("projects"));
   for (const key of ["projects", "experience", "me"]) {
@@ -70,7 +75,7 @@ function translatePage() {
     ".heading h2": "projects",
     "#experience h2": "timeline",
     "#me h2": "me",
-    "#me p": "album",
+    "#interview-caption": "album",
     ".eyebrow": "subtitle",
     ".intro p": "intro",
     ".intro p+p": "location",

@@ -32,7 +32,7 @@ for (const chooser of choosers) {
     if (isCv) {
       option.target = "_blank";
       option.rel = "noopener";
-      option.href = file + "?v=17";
+      option.href = file + "?v=19";
       option.hreflang = key;
       option.onclick = () => showMenu(null);
     } else {
