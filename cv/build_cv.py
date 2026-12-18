@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import json
+import re
 import sys
 import subprocess
 from reportlab.pdfbase import pdfmetrics
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 summary = (
     "I specialize in AI engineering and graph algorithms at EPITA. "
     "I’m eager to work abroad "
-    "on a six-month final-year internship."
+    "on a six-month final-year internship. I want to use graph models to solve problems people face every day, like waiting in traffic."
 )
 education = [
     ("EPITA  |  Engineering degree in Computer Science", "2023 – 2028",
@@ -32,23 +33,19 @@ experience = [
 
 projects = [
     ("Tiger Compiler", "3 months", "C++",
-     "Studied parsing and abstract syntax trees. Wrote Tiger programs to traverse linked lists and sort arrays.", None),
+     "Studied how a parser builds an abstract syntax tree. Wrote Tiger programs to traverse lists and sort arrays, then traced incorrect output for negative numbers to the digit formatting code."),
     ("NeuroTraffic", "5 months", "C++, Python",
-     "In development · Simulating traffic to test whether AI can reduce waiting times at traffic lights.", None),
+     "In development · Modeling roads as a directed graph to compare fixed and adaptive traffic lights. I plan to measure queues and delays using the same vehicle arrivals in both simulations."),
     ("Linux-Hantype", "1 month", "Python, IBus",
-     "Built an offline Linux input method that turns Pinyin into Chinese character and phrase suggestions.",
-     "https://github.com/feove/Linux-Hantype"),
+     "Built an offline Chinese input method for Linux. It splits continuous Pinyin into syllables, searches local dictionaries and shows up to three suggestions in IBus for selection by keyboard."),
     ("Brainix Runner", "7 months", "Zig, raylib",
-     "Built a puzzle platformer with custom movement, collision detection and level transitions.",
-     "https://github.com/feove/Brainix-Runner")
+     "Built a puzzle platformer with jump physics, platform collisions and scene transitions. Automated builds for Linux, Windows and macOS with GitHub Actions.")
 ]
 skills = [
-    ("Programming", "C / C++ / Java / Python / Zig / C# / SQL / JavaScript"),
-    ("Frameworks & libraries", "PyTorch / Spring Boot / React / raylib"),
-    ("Data & infrastructure", "PostgreSQL / MySQL / Docker / Cloudflare"),
-    ("Tools & systems", "Git / GitHub / GitLab / Arch Linux / CMake / Maven"),
-    ("Backend engineering", "REST APIs / Role-based access control"),
-    ("Development tools", "VS Code / Zed / JetBrains IDEs / Unity")
+    ("Programming", "C / C++ / C# / Python / Java / Zig / SQL"),
+    ("AI & algorithms", "PyTorch / Graph algorithms / Neural networks"),
+    ("Web & backend", "Spring Boot / React / REST APIs / PostgreSQL"),
+    ("Systems & delivery", "Linux / Docker / Git / GitHub Actions / CMake")
 ]
 languages = [("French", "Native"), ("English", "B2–C1"), ("German", "A2"), ("Mandarin Chinese", "A1")]
 colors = {
@@ -68,18 +65,22 @@ if len(sys.argv) == 1:
 lang = sys.argv[1]
 tag = "AI & Software Engineering  /  Available January 2028"
 titles = dict(zip(colors, colors))
+titles.update(Education="Educations", Experience="Experiences")
+portfolio = "Portfolio"
 if lang != "en":
     data = translations[lang]
     tag = data["tag"]
     summary = data["summary"]
     titles = dict(zip(colors, data["titles"]))
     education, experience = data["rows"][:2], data["rows"][2:]
-    projects = [(name, data["months"][i], stack, data["descriptions"][i], url)
-                for i, (name, _, stack, _, url) in enumerate(projects)]
-    skills = [(data["skills"][i], data["access"] if i == 4 else value)
+    projects = [(name, data["months"][i], stack, data["descriptions"][i])
+                for i, (name, _, stack, _) in enumerate(projects)]
+    skills = [(data["skills"][i], data["ai"] if i == 1 else value)
               for i, (_, value) in enumerate(skills)]
     languages = [(data["languages"][i], level if i else data["native"])
                  for i, (_, level) in enumerate(languages)]
+
+languages[2], languages[3] = languages[3], languages[2]
 
 for face, weight in [("Body", "400Regular"), ("Bold", "700Bold")]:
     file = f"SC-{face}.ttf" if lang == "zh" else f"Lato_{weight}.ttf"
@@ -91,7 +92,7 @@ def wrap(value, face, size, limit):
     lines = []
     for paragraph in value.splitlines():
         current = ""
-        for char in paragraph:
+        for char in re.findall(r"(?:[a-zA-Z0-9]+|.)[，。；、]?", paragraph):
             if pdfmetrics.stringWidth(current + char, face, size) > limit:
                 lines.append(current)
                 current = ""
@@ -125,21 +126,13 @@ def paragraph(y, value, limit, size=10):
 
 def heading(y, title, start=left, stop=right):
     mid = (start+stop)/2
-    profile = "github.com/feove"
     group_width = pdfmetrics.stringWidth(titles[title], "Bold", 12)
-    if title == "Projects":
-        group_width += 30 + pdfmetrics.stringWidth(profile, "Body", 10)
     half = group_width / 2
     color = colors[title]
     pdf.setStrokeColor(HexColor(color), alpha=0.42)
     pdf.setLineWidth(.6)
     pdf.line(start,y+4,mid-half-12,y+4)
     end = text(mid-half,y,titles[title],12,"Bold",color)
-    if title == "Projects":
-        icon(end+13,y,"code",color)
-        link_end = text(end+30,y,profile,10,"Body",color)
-        pdf.linkURL("https://github.com/feove",(end+10,y-4,link_end+3,y+12))
-        end = link_end
     pdf.line(end+12,y+4,stop,y+4)
     return y-28
 
@@ -191,10 +184,18 @@ def section(y, title, rows):
     return y - 5
 
 name_end = text(left,788,"Léo Sibour",30,"Bold",ink)
-icon(name_end+19,791,"external")
-link_end = text(name_end+35,791,"LinkedIn",10.6,"Bold",blue)
+icon(name_end+12,791,"external")
+link_end = text(name_end+28,791,"LinkedIn",10.6,"Bold",blue)
 pdf.linkURL("https://www.linkedin.com/in/l%C3%A9o-sibour-a57074278/",
-            (name_end+16,788,link_end+3,804))
+            (name_end+9,788,link_end+3,804))
+icon(link_end+11,791,"external")
+portfolio_start = link_end + 25
+portfolio_end = text(portfolio_start,791,portfolio,10.6,"Bold",blue)
+pdf.setStrokeColor(HexColor(blue))
+pdf.setLineWidth(.45)
+pdf.line(portfolio_start,789,portfolio_end,789)
+assert portfolio_end < right-118
+pdf.linkURL("https://feove.github.io/portfolio/",(link_end+8,788,portfolio_end+3,804))
 text(left,764,tag,11,"Bold",blue)
 
 email = "leo.sibour@outlook.com"
@@ -216,22 +217,15 @@ pdf.restoreState()
 pdf.setStrokeColor(HexColor("#121212"))
 pdf.setLineWidth(1.6)
 pdf.rect(photo_x,715,80,100)
-y=section(min(y,688)-7,"Education",education)
-y=section(y,"Experience",experience)
+y = section(min(y,688)-7,"Experience",experience)
+y = section(y,"Education",education)
 y = heading(y,"Projects")
 gap = 24
 column = (right-left-gap)/2
 second = left+column+gap
 def project(x, y, item):
-    name, date, stack, detail, url = item
-    color = colors["Projects"] if url else grey
-    title_x = x
-    if url or name == "NeuroTraffic":
-        icon(x,y,"external" if url else "code",color)
-        title_x += 17
-    end = text(title_x,y,name,11.4,"Bold",ink)
-    if url:
-        pdf.linkURL(url,(x-2,y-4,end+2,y+12))
+    name, date, stack, detail = item
+    end = text(x,y,name,11.4,"Bold",ink)
     end = text(end+6,y,"/  "+date,9.4,"Body",grey)
     end = text(end+5,y,"·  "+stack,9.5,"Bold",colors["Projects"])
     assert end <= x+column, (name,end-x,column)

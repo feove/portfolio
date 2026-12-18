@@ -1,4 +1,23 @@
 const messages = {
+  me: { en: "Me", fr: "Moi", de: "Ich", zh: "我" },
+  album: {
+    en: "Photos and videos from work and conferences coming soon.",
+    fr: "Bientôt, des photos et vidéos de mon travail et des conférences auxquelles je participe.",
+    de: "Hier folgen bald Fotos und Videos aus meinem Arbeitsalltag und von Konferenzen.",
+    zh: "工作和参加会议时的照片与视频即将上线。",
+  },
+  artwork: {
+    en: "Includes illustrative summer cells",
+    fr: "Certaines cases estivales sont illustratives",
+    de: "Mit illustrativen Sommerfeldern",
+    zh: "含夏季示意方格",
+  },
+  closeImage: {
+    en: "Close image",
+    fr: "Fermer l’image",
+    de: "Bild schließen",
+    zh: "关闭图片",
+  },
   copyEmail: {
     en: "Copy email address",
     fr: "Copier l’adresse e-mail",

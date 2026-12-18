@@ -8,15 +8,15 @@
       name="description"
       content="Software projects, work experience and education of Léo Sibour, a French computer science student at EPITA."
     />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="projects.js"></script>
-    <script defer src="locales.js"></script>
-    <script defer src="preferences.js"></script>
-    <script defer src="views.js"></script>
-    <script defer src="history.js"></script>
-    <script defer src="calendar.js"></script>
-    <script defer src="controls.js"></script>
-    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="style.css?v=15" />
+    <script defer src="projects.js?v=15"></script>
+    <script defer src="locales.js?v=15"></script>
+    <script defer src="preferences.js?v=15"></script>
+    <script defer src="views.js?v=15"></script>
+    <script defer src="history.js?v=15"></script>
+    <script defer src="calendar.js?v=15"></script>
+    <script defer src="controls.js?v=15"></script>
+    <script defer src="app.js?v=15"></script>
   </head>
   <body>
     <header>
@@ -29,7 +29,7 @@
             <img src="media/un.webp" width="39" alt="United Nations" />
           </a>
           <a class="avatar" href="https://github.com/feove" target="_blank" rel="noopener">
-            <img width="52" height="52" src="media/skull.jpg" alt="GitHub" />
+            <img width="52" height="52" src="media/skull.png" alt="GitHub" />
           </a>
           <a href="#about">Léo Sibour</a>
         </div>
@@ -50,6 +50,12 @@
         <a href="#experience">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 7h18v14H3z M8 7V4h8v3 M3 12q9 4 18 0 M12 13v3" />
+          </svg>
+          <span></span>
+        </a>
+        <a href="#me">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 3h8v8H8zM4 21v-5h3v-2h10v2h3v5z" />
           </svg>
           <span></span>
         </a>
@@ -227,6 +233,15 @@
           </li>
         </ol>
       </section>
+      <section id="me" tabindex="-1">
+        <h2></h2>
+        <div class="album">
+          <svg viewBox="0 0 24 20" aria-hidden="true">
+            <path d="M2 5h5V2h10v3h5v13H2zM9 9h6v6H9zM18 8h2" />
+          </svg>
+          <p></p>
+        </div>
+      </section>
     </main>
     <footer>
       <div class="wrap">
@@ -286,6 +301,10 @@
     <dialog aria-labelledby="title">
       <form method="dialog"><button aria-label="Close project">×</button></form>
       <article></article>
+    </dialog>
+    <dialog id="viewer">
+      <button type="button" class="dismiss" autofocus>×</button>
+      <div class="viewport"><img alt="" /></div>
     </dialog>
   </body>
 </html>

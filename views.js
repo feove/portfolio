@@ -88,12 +88,12 @@ function projectLinks(project) {
   const links = [];
   const repo = project.repo || project.websiteRepo;
   if (repo)
-    links.push([project.repo ? "GitHub" : tr("website"), "https://github.com/feove/" + repo]);
+    links.push([project.repo ? "GitHub" : tr("website"), "https://github.com/feove/" + repo, "repository"]);
   if (project.trailer) links.push([tr("trailer"), "https://youtu.be/" + project.trailer]);
   if (project.live) links.push([tr("visit"), project.live]);
 
   return links
-    .map(([label, url]) => `<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`)
+    .map(([label, url, style = ""]) => `<a class="${style}" target="_blank" rel="noopener" href="${url}">${label} ↗</a>`)
     .join("");
 }
 
@@ -103,7 +103,7 @@ function projectGallery(project) {
 
   const gallery = project.images.map(
     (image, index) =>
-      `<a href="media/${image}" target="_blank" rel="noopener"><img src="media/${image}" alt="${project.captions?.[index] || project.title + " screenshot " + (index + 1)}"></a>`,
+      `<button class="preview" type="button"><img src="media/${image}" alt="${project.captions?.[index] || project.title + " screenshot " + (index + 1)}"></button>`,
   );
   if (project.video) {
     gallery[0] = `<video controls playsinline preload="metadata" poster="media/${project.images[0]}"><source src="media/${project.video}" type="video/mp4"><source src="media/${project.video.replace(".mp4", ".webm")}" type="video/webm"></video>`;
@@ -147,4 +147,41 @@ function openPost(project) {
 dialog.onclose = () => get("article").replaceChildren();
 dialog.onclick = (event) => {
   if (event.target === dialog) dialog.close();
+};
+
+const viewer = get("#viewer");
+const enlarged = viewer.querySelector("img");
+const viewport = viewer.querySelector(".viewport");
+const dismiss = viewer.querySelector(".dismiss");
+
+get("article").addEventListener("click", (event) => {
+  const preview = event.target.closest(".preview");
+  if (!preview) return;
+
+  const image = preview.querySelector("img");
+  enlarged.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight);
+  enlarged.src = image.src;
+  enlarged.alt = image.alt;
+  viewer.setAttribute("aria-label", image.alt);
+  dismiss.setAttribute("aria-label", tr("closeImage"));
+  viewer.showModal();
+});
+
+enlarged.onclick = (event) => {
+  const box = enlarged.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width;
+  const y = (event.clientY - box.top) / box.height;
+  if (viewport.classList.toggle("zoomed")) {
+    viewport.scrollLeft = x * enlarged.width - viewport.clientWidth / 2;
+    viewport.scrollTop = y * enlarged.height - viewport.clientHeight / 2;
+  }
+};
+
+viewer.onclick = (event) => {
+  if (event.target !== enlarged) viewer.close();
+};
+
+viewer.onclose = () => {
+  viewport.classList.remove("zoomed");
+  enlarged.removeAttribute("src");
 };

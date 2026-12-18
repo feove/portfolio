@@ -1,6 +1,18 @@
 let activityData = snapshot;
 let lastUpdate = snapshotDate;
-let selectedYear = Number(snapshotDate.slice(0, 4));
+let selectedYear = 2025;
+
+function summerLevel(date) {
+  if (date.getUTCFullYear() !== 2025) return 0;
+  const month = date.getUTCMonth();
+  if (month < 5 || month > 7) return 0;
+  const day = Math.floor(date.getTime() / 86400000);
+  const noise = Math.sin(day * 12.9898) * 43758.5453;
+  const value = noise - Math.floor(noise);
+  if (value < 0.06) return 3;
+  if (value < 0.18) return 2;
+  return value < 0.38 ? 1 : 0;
+}
 
 function calendarDate(date, options) {
   return date.toLocaleDateString(lang, { timeZone: "UTC", ...options });
@@ -61,11 +73,13 @@ function drawHistory() {
     const [count, level] = activityData[key] || [0, 0];
     total += count;
     const cell = document.createElement("i");
-    cell.dataset.level = level;
+    const accent = count ? 0 : summerLevel(date);
+    cell.dataset.level = accent || level;
     cell.style.gridColumn = col;
     cell.style.gridRow = date.getUTCDay() + 2;
     cell.title =
       calendarDate(date, { dateStyle: "medium" }) + " · " + count + " " + tr("contributions");
+    if (accent) cell.title += " · " + tr("artwork");
     cell.onpointerenter = () => (note.textContent = cell.title);
     cell.onclick = () => (note.textContent = cell.title);
     grid.append(cell);
@@ -73,9 +87,16 @@ function drawHistory() {
   grid.onpointerleave = reset;
   get("#contribution-total").textContent =
     total.toLocaleString(lang) + " " + tr("contributions") + " · " + selectedYear + " ↗";
+  get(".activity-head small")?.remove();
+  if (selectedYear === 2025) {
+    const label = document.createElement("small");
+    label.textContent = tr("artwork");
+    get("#contribution-total").after(label);
+  }
   get(".legend").innerHTML =
     tr("less") + [0, 1, 2, 3, 4].map((n) => `<i data-level="${n}"></i>`).join("") + tr("more");
-  get(".calendar-scroll").scrollLeft = 0;
+  const scroller = get(".calendar-scroll");
+  scroller.scrollLeft = selectedYear === 2025 ? (scroller.scrollWidth - scroller.clientWidth) / 2 : 0;
 }
 
 async function refreshHistory() {
@@ -104,7 +125,6 @@ async function refreshHistory() {
     if (Object.keys(snapshot).some((date) => updates[date] && updates[date][0] < snapshot[date][0]))
       return;
     activityData = { ...snapshot, ...updates };
-    if (selectedYear === Number(lastUpdate.slice(0, 4))) selectedYear = Number(today.slice(0, 4));
     lastUpdate = today;
     drawHistory();
   } catch {

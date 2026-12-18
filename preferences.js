@@ -60,7 +60,7 @@ function translatePage() {
   get("form button").setAttribute("aria-label", tr("close"));
   get(".sprite").setAttribute("aria-label", tr("found"));
   get("#categories").setAttribute("aria-label", tr("projects"));
-  for (const key of ["projects", "experience"]) {
+  for (const key of ["projects", "experience", "me"]) {
     const link = get('nav > a[href="#' + key + '"]');
     link.querySelector("span").textContent = tr(key);
     link.title = tr(key);
@@ -69,6 +69,8 @@ function translatePage() {
   const labels = {
     ".heading h2": "projects",
     "#experience h2": "timeline",
+    "#me h2": "me",
+    "#me p": "album",
     ".eyebrow": "subtitle",
     ".intro p": "intro",
     ".intro p+p": "location",

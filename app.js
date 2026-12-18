@@ -48,9 +48,9 @@ const preferred = [
   "Sendix",
   "Zig Sudoku",
   "Ping",
-  "Linux-Hantype",
-  "Iboren Mod",
   "Treashunt",
+  "Iboren Mod",
+  "Linux-Hantype",
   "Iboren Website",
   "NeuroTraffic",
 ];
