@@ -7,7 +7,7 @@ def build():
     output = root / "dist"
     output.mkdir(exist_ok=True)
 
-    for pattern in ("index.html", "*.css", "*.js", "Leo-Sibour-CV.pdf"):
+    for pattern in ("index.html", "*.css", "*.js", "Leo-Sibour-CV*.pdf"):
         for path in root.glob(pattern):
             copy2(path, output / path.name)
 

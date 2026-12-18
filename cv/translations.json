@@ -1,0 +1,35 @@
+{
+ "fr": {
+ "tag":"IA et génie logiciel  /  Disponible en janvier 2028",
+ "summary":"À l’EPITA, je me spécialise en IA et en algorithmique des graphes. Je recherche un stage de fin d’études de six mois à l’étranger.",
+ "titles":["Formation","Expérience professionnelle","Projets","Compétences techniques","Langues"],
+ "rows":[["EPITA  |  Diplôme d’ingénieur en informatique","2023 – 2028","Grade de master · Science des données, IA et graphes (SCIAg)\nLyon, France"],["Dorset College  |  Échange Erasmus","2025","Systèmes d’exploitation et développement mobile à Dublin, en Irlande."],["Nations Unies  |  Stagiaire en génie logiciel","Sept. 2026","Bangkok, Thaïlande · Migration Java vers Spring Boot assistée par IA. Création d’API REST et d’une interface React pour gérer les langues."],["Chaussea  |  Stagiaire en développement logiciel","2023","Valleroy, France · Découverte du développement sous WinDev au sein du service informatique."]],
+ "months":["3 mois","5 mois","1 mois","7 mois"],
+ "descriptions":["Étude de l’analyse syntaxique et des arbres abstraits. Parcours de listes chaînées et tri de tableaux en Tiger.","En développement · Simulation du trafic et étude de l’apport de l’IA pour réduire l’attente aux feux.","Création d’une méthode de saisie hors ligne qui propose des mots chinois à partir du pinyin.","Jeu de plateforme et de réflexion avec gestion des mouvements, collisions et changements de niveau."],
+ "skills":["Programmation","Frameworks et bibliothèques","Données et infrastructure","Outils et systèmes","Développement backend","Outils de développement"],
+ "access":"API REST / Contrôle d’accès par rôle",
+ "languages":["Français","Anglais","Allemand","Mandarin"],"native":"Langue maternelle"
+ },
+ "de":{
+ "tag":"KI und Softwareentwicklung  /  Verfügbar ab Januar 2028",
+ "summary":"An der EPITA spezialisiere ich mich auf KI und Graphenalgorithmen. Zum Studienabschluss suche ich ein sechsmonatiges Auslandspraktikum.",
+ "titles":["Ausbildung","Berufserfahrung","Projekte","Technische Kenntnisse","Sprachen"],
+ "rows":[["EPITA  |  Ingenieurstudium der Informatik","2023 – 2028","Masterniveau · Data Science, KI und Graphen (SCIAg)\nLyon, Frankreich"],["Dorset College  |  Erasmus-Austausch","2025","Betriebssysteme und mobile Entwicklung in Dublin, Irland."],["Vereinte Nationen  |  Praktikum in der Softwareentwicklung","Sept. 2026","Bangkok, Thailand · KI-gestützte Migration von Java auf Spring Boot. REST-APIs und React-Oberfläche zur Sprachverwaltung entwickelt."],["Chaussea  |  Praktikum in der Anwendungsentwicklung","2023","Valleroy, Frankreich · Grundlagen der Anwendungsentwicklung mit WinDev in der IT-Abteilung erlernt."]],
+ "months":["3 Monate","5 Monate","1 Monat","7 Monate"],
+ "descriptions":["Syntaxanalyse und abstrakte Syntaxbäume untersucht. In Tiger Listen durchlaufen und Arrays sortiert.","In Entwicklung · Verkehr simulieren und prüfen, wie KI die Wartezeiten an Ampeln verkürzen kann.","Offline-Eingabemethode für Linux entwickelt, die zu Pinyin chinesische Zeichen und Wörter vorschlägt.","Rätselplattformspiel mit eigener Bewegungslogik, Kollisionserkennung und Levelwechseln entwickelt."],
+ "skills":["Programmierung","Frameworks und Bibliotheken","Daten und Infrastruktur","Werkzeuge und Systeme","Backend-Entwicklung","Entwicklungswerkzeuge"],
+ "access":"REST-APIs / Rollenbasierte Zugriffskontrolle",
+ "languages":["Französisch","Englisch","Deutsch","Mandarin"],"native":"Muttersprache"
+ },
+ "zh":{
+ "tag":"人工智能与软件工程  /  2028 年 1 月可到岗",
+ "summary":"我在 EPITA 主修人工智能与图算法，希望在海外完成为期六个月的毕业实习。",
+ "titles":["教育背景","实习经历","项目经历","专业技能","语言能力"],
+ "rows":[["EPITA  |  计算机科学工程师学位","2023 – 2028","硕士层次 · 数据科学、人工智能与图论（SCIAg）\n法国里昂"],["Dorset College  |  Erasmus 交换生","2025","在爱尔兰都柏林学习操作系统与移动应用开发。"],["联合国  |  软件工程实习生","2026 年 9 月","泰国曼谷 · 使用 AI 工具协助将 Java 应用迁移至 Spring Boot。\n开发 REST API 和 React 管理界面，用于管理多语言设置。"],["Chaussea  |  软件开发实习生","2023","法国瓦勒鲁瓦 · 在信息技术部门学习使用 WinDev 开发应用程序。"]],
+ "months":["3 个月","5 个月","1 个月","7 个月"],
+ "descriptions":["学习语法分析和抽象语法树，使用 Tiger 编写链表遍历与数组排序程序。","开发中 · 模拟道路交通，研究如何利用人工智能缩短车辆在红绿灯处的等待时间。","开发 Linux 离线拼音输入法，根据拼音提供汉字和词组候选项。","开发解谜平台游戏，实现角色移动、碰撞检测和关卡切换。"],
+ "skills":["编程语言","框架与库","数据与基础设施","工具与系统","后端开发","开发工具"],
+ "access":"REST API / 基于角色的访问控制",
+ "languages":["法语","英语","德语","普通话"],"native":"母语"
+ }
+}

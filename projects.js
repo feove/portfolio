@@ -25,9 +25,11 @@ const projects = [
     story:
       "I used to send files to myself in a chat. I built Sendix so I could bundle a code snippet, notes and attachments in one transfer. The receiver can scan a single-use QR code or draw the same dot pattern within 60 seconds. Both devices get a chance to review the connection before anything is sent.",
     steps: [
-      "Compose a package of text and files",
-      "Pair the devices and verify the pattern",
-      "Preview and download the contents",
+      "Write a note and drop files into a local draft.",
+      "Pause for five seconds to get a suggested language and filename for each snippet.",
+      "Scan the QR code or repeat the dot pattern within a minute.",
+      "Check the pairing on both screens before uploading the package.",
+      "Preview an image, copy a snippet or download the files together as a ZIP.",
     ],
     images: ["sendix-home.png", "sendix-editor.png", "sendix-pattern.png"],
     repo: "Sendix",
@@ -41,7 +43,13 @@ const projects = [
           "Je voulais éviter de m’envoyer mes propres fichiers par messagerie. Je prépare un envoi avec texte, code et fichiers, puis je relie les appareils avec un QR code valable une minute ou un motif de points. Je vérifie ensuite la connexion avant l’envoi.",
         learned:
           "J’ai appris à séparer le brouillon de la session pour le conserver quand le QR code expire.",
-        steps: ["Préparer l’envoi", "Associer les appareils", "Vérifier et télécharger"],
+        steps: [
+          "Rédiger une note et glisser les fichiers dans un brouillon local.",
+          "Après cinq secondes de pause, vérifier le langage et le nom proposés pour chaque extrait.",
+          "Scanner le QR code ou reproduire le motif en moins d’une minute.",
+          "Vérifier l’association sur les deux écrans avant l’envoi.",
+          "Prévisualiser une image, copier le code ou télécharger les fichiers en ZIP.",
+        ],
         detail:
           "Le brouillon reste sur l’appareil jusqu’à l’envoi. Après cinq secondes de pause, l’éditeur suggère un langage et un nom de fichier. Le destinataire peut copier le code, prévisualiser les images ou télécharger une archive ZIP. Les envois expirent par défaut après 24 heures.",
       },
@@ -51,7 +59,13 @@ const projects = [
           "Ich wollte mir Dateien nicht mehr selbst per Chat schicken. In Sendix bündle ich Text, Code und Anhänge. Ein QR-Code oder ein Punktmuster verbindet die Geräte für die Prüfung. Der Code gilt eine Minute.",
         learned:
           "Ich lernte, Entwurf und Kopplung zu trennen, damit ein abgelaufener Code den Entwurf nicht löscht.",
-        steps: ["Paket vorbereiten", "Geräte koppeln", "Prüfen und herunterladen"],
+        steps: [
+          "Text und Dateien in einem lokalen Entwurf sammeln.",
+          "Nach fünf Sekunden den vorgeschlagenen Dateinamen und die Sprache prüfen.",
+          "Innerhalb einer Minute den QR-Code scannen oder das Punktmuster zeichnen.",
+          "Die Verbindung auf beiden Geräten vor dem Hochladen prüfen.",
+          "Bilder ansehen, Code kopieren oder alle Dateien als ZIP speichern.",
+        ],
         detail:
           "Der Entwurf bleibt bis zum Upload auf dem Gerät. Nach fünf Sekunden Pause schlägt der Editor Sprache und Dateinamen vor. Empfänger können Code kopieren, Bilder ansehen oder Dateien als ZIP speichern. Pakete laufen standardmäßig nach 24 Stunden ab.",
       },
@@ -60,7 +74,13 @@ const projects = [
         story:
           "我不想再通过聊天软件给自己发文件。Sendix 可以将文本、代码和附件打包，使用一分钟内有效的二维码或点阵图案配对，再核对设备并发送。",
         learned: "我学会了将草稿与配对会话分开，让二维码过期后也能保留输入内容。",
-        steps: ["准备传输内容", "配对设备", "核对并下载"],
+        steps: [
+          "在本地草稿中添加文字和文件。",
+          "暂停输入五秒，查看每段代码的语言和文件名建议。",
+          "在一分钟内扫码或画出相同的点阵图案。",
+          "上传前在两台设备上核对配对信息。",
+          "预览图片、复制代码或下载 ZIP 压缩包。",
+        ],
         detail:
           "上传前草稿保留在发送设备上。停止编辑五秒后，编辑器会建议代码语言和文件名。接收方可以复制代码、预览图片或下载 ZIP 压缩包。传输包默认在 24 小时后过期。",
       },
@@ -86,9 +106,11 @@ const projects = [
     story:
       "While learning Mandarin, I wanted to type without switching away from my Linux applications. My Python engine splits a continuous string of Pinyin, looks up characters and phrases locally and passes the candidates to IBus. Typing laoshinihao suggests 老师你好, even offline.",
     steps: [
-      "Prepare character and phrase dictionaries",
-      "Segment continuous Pinyin",
-      "Display candidates through IBus",
+      "Index characters and phrases by their Pinyin spellings in local dictionaries.",
+      "Collect letters in the IBus composition buffer without sending them to the app yet.",
+      "Split laoshinihao into syllables and look up combinations such as laoshi and nihao.",
+      "Show up to three choices and let Space accept the first one.",
+      "Press Enter to keep the raw letters or Escape to discard the composition.",
     ],
     images: ["hantype.jpg", "ime.webp"],
     video: "hantype.mp4",
@@ -104,9 +126,11 @@ const projects = [
         learned:
           "J’ai compris que l’ordre des candidats influence la fluidité autant que le découpage des syllabes.",
         steps: [
-          "Préparer les dictionnaires",
-          "Segmenter le pinyin",
-          "Afficher les candidats avec IBus",
+          "Indexer les caractères et expressions par pinyin dans des dictionnaires locaux.",
+          "Conserver les lettres dans le tampon d’IBus avant de les transmettre à l’application.",
+          "Découper laoshinihao en syllabes et chercher laoshi et nihao.",
+          "Afficher jusqu’à trois choix et valider le premier avec Espace.",
+          "Conserver les lettres avec Entrée ou annuler la saisie avec Échap.",
         ],
         detail:
           "Tout se fait au clavier. Espace valide la première proposition, les touches 1 à 3 sélectionnent un candidat et Entrée conserve le pinyin. Échap annule la saisie. L’installateur enregistre le moteur dans IBus et demande l’autorisation avant d’ajouter des dépendances.",
@@ -117,7 +141,13 @@ const projects = [
           "Meine Python-Engine zerlegt Pinyin und sucht Ausdrücke im lokalen Wörterbuch. IBus zeigt die Vorschläge in der aktiven Anwendung. Aus laoshinihao wird etwa 老师你好.",
         learned:
           "Ich lernte, wie stark die Reihenfolge der Vorschläge den Schreibfluss beeinflusst.",
-        steps: ["Wörterbücher vorbereiten", "Pinyin zerlegen", "Vorschläge mit IBus anzeigen"],
+        steps: [
+          "Zeichen und Begriffe lokal nach Pinyin ordnen.",
+          "Buchstaben zunächst im Eingabepuffer von IBus sammeln.",
+          "Laoshinihao in Silben teilen und nach laoshi und nihao suchen.",
+          "Bis zu drei Vorschläge anzeigen und den ersten mit der Leertaste übernehmen.",
+          "Mit Enter den Originaltext behalten oder mit Escape abbrechen.",
+        ],
         detail:
           "Die Leertaste übernimmt den ersten Vorschlag, 1–3 wählen einen Eintrag und Enter behält das Pinyin. Escape verwirft die Eingabe. Der Installer registriert die Engine bei IBus und fragt vor der Installation fehlender Pakete nach.",
       },
@@ -126,7 +156,13 @@ const projects = [
         story:
           "我用 Python 切分连续拼音，在本地词典中查找词组，再通过 IBus 显示候选词。例如输入 laoshinihao 就能选到“老师你好”。",
         learned: "我发现，除了正确分词，候选词的排序也直接影响输入速度。",
-        steps: ["准备词典", "切分拼音", "通过 IBus 显示候选词"],
+        steps: [
+          "按拼音建立本地单字和词组索引。",
+          "用 IBus 暂存字母，先不提交给应用。",
+          "把 laoshinihao 拆成音节，查找 laoshi 和 nihao 等组合。",
+          "显示最多三个候选项，用空格选择第一项。",
+          "按回车保留原始拼音，或按 Esc 取消输入。",
+        ],
         detail:
           "空格键选择首个候选词，数字键 1–3 选择对应候选词，回车保留原始拼音，Esc 取消输入。安装程序会向 IBus 注册引擎，并在安装缺失依赖前征求同意。",
       },
@@ -151,7 +187,13 @@ const projects = [
     summary: "Fill a binary grid by applying the puzzle’s rules to rows and columns.",
     story:
       "I built a Unicode grid editor so I could test deductions on partially filled puzzles. Two adjacent zeros force a one in the next empty cell. Once a row contains half zeros, its remaining cells must be ones. Each new digit can unlock a deduction in a column.",
-    steps: ["Enter the starting grid", "Apply row and column rules", "Inspect the resulting grid"],
+    steps: [
+      "Enter the clues and leave unknown cells blank in the terminal grid.",
+      "Scan each row for pairs. Two adjacent zeros force the next empty neighbor to one.",
+      "Fill the remaining cells once half the row contains the same digit.",
+      "Apply the same checks vertically and revisit rows affected by new digits.",
+      "Compare the result with the original clues in the Unicode display.",
+    ],
     images: [
       "screenshot_2_binarypuzzle.png",
       "screenshot_1_binarypuzzle.png",
@@ -168,7 +210,13 @@ const projects = [
           "Dans mon éditeur Unicode, deux zéros successifs imposent un 1 dans la case suivante. Chaque déduction peut débloquer une colonne, puis une autre ligne.",
         learned:
           "J’ai appris à tester chaque règle sur une ligne isolée avant de la propager à toute la grille.",
-        steps: ["Saisir la grille", "Appliquer les règles", "Vérifier le résultat"],
+        steps: [
+          "Saisir les indices et laisser les cases inconnues vides.",
+          "Repérer les paires de zéros et placer un 1 dans la case voisine libre.",
+          "Compléter une ligne dès qu’un chiffre en occupe la moitié.",
+          "Répéter sur les colonnes et réexaminer les lignes modifiées.",
+          "Comparer le résultat avec les indices dans la grille Unicode.",
+        ],
         detail:
           "L’interface Python 3.12 utilise Unicode pour la grille et Colorama pour les couleurs du terminal. La grille initiale, la progression et le résultat me permettent de comparer la solution aux indices saisis.",
       },
@@ -178,7 +226,13 @@ const projects = [
           "In meinem Unicode-Raster erzwingen zwei benachbarte Nullen eine Eins im nächsten Feld. Ein neuer Wert kann erst eine Spalte und dann eine weitere Zeile lösen.",
         learned:
           "Ich lernte, jede Regel an einer Zeile zu testen, bevor sie das ganze Raster verändert.",
-        steps: ["Raster eingeben", "Regeln anwenden", "Ergebnis prüfen"],
+        steps: [
+          "Vorgaben eintragen und unbekannte Felder leer lassen.",
+          "Neben zwei Nullen eine freie Nachbarzelle mit einer Eins füllen.",
+          "Eine Zeile ergänzen, sobald die Hälfte denselben Wert enthält.",
+          "Spalten ebenso prüfen und betroffene Zeilen erneut betrachten.",
+          "Das Ergebnis im Unicode-Raster mit den Vorgaben vergleichen.",
+        ],
         detail:
           "Die Oberfläche nutzt Python 3.12, Unicode und Colorama für die Terminalfarben. Eingabe, Fortschrittsanzeige und Ergebnis bilden eigene Schritte, damit ich die Lösung mit den Vorgaben vergleichen kann.",
       },
@@ -187,7 +241,13 @@ const projects = [
         story:
           "我用 Unicode 绘制可编辑的网格。连续两个 0 后面必须填 1。行中的一次推断可能解开一列，再带动其他行。",
         learned: "我学会了先在单行测试规则，避免错误推断扩散到整个网格。",
-        steps: ["输入网格", "应用行列规则", "检查结果"],
+        steps: [
+          "输入初始数字，未知格留空。",
+          "逐行查找连续的两个零，在相邻空格填一。",
+          "当某个数字占满一行的一半时，补齐其余格。",
+          "对列应用相同规则，再检查受影响的行。",
+          "在 Unicode 网格中对照结果和初始数字。",
+        ],
         detail:
           "Python 3.12 界面使用 Unicode 绘制网格，用 Colorama 设置终端颜色。输入、求解进度和结果分阶段展示，便于对照初始提示检查答案。",
       },
@@ -212,9 +272,11 @@ const projects = [
     story:
       "I put two games in one terminal collection. In tic-tac-toe, the player and bot alternate moves until a row, column or diagonal is complete or the board fills up. Rock-paper-scissors uses the same input loop to validate choices and keep score over several rounds.",
     steps: [
-      "Render a text interface",
-      "Handle player and bot turns",
-      "Check outcomes and track scores",
+      "Launch the Java collection with make run and choose a game.",
+      "For tic-tac-toe, choose X or O and enter an empty square.",
+      "Redraw the board after each player or bot move using ANSI formatting.",
+      "Check rows, columns and diagonals before declaring a full board a draw.",
+      "In rock-paper-scissors, validate each choice and carry the score into the next round.",
     ],
     images: [
       "tic_tac_toe_screenshot_2.png",
@@ -230,7 +292,13 @@ const projects = [
         story:
           "J’ai dessiné le plateau en mode texte. Le morpion vérifie les alignements et les égalités. Le chifoumi valide le choix du joueur et suit le score.",
         learned: "J’ai appris à valider le coup avant de passer la main au bot.",
-        steps: ["Dessiner le plateau", "Alterner les tours", "Calculer le score"],
+        steps: [
+          "Lancer la collection avec make run et choisir un jeu.",
+          "Au morpion, choisir X ou O et indiquer une case libre.",
+          "Redessiner le plateau en ANSI après chaque coup du joueur ou du robot.",
+          "Vérifier les lignes, colonnes et diagonales avant de conclure à un match nul.",
+          "À pierre-feuille-ciseaux, valider le choix et conserver le score entre les manches.",
+        ],
         detail:
           "J’ai utilisé Java 21 et les séquences ANSI. La commande make run lance la collection. Au morpion on choisit X ou O, tandis que le chifoumi conserve le score d’une manche à l’autre.",
       },
@@ -239,7 +307,13 @@ const projects = [
         story:
           "Das Textbrett zeigt jeden Zug. Tic-Tac-Toe prüft Gewinnlinien und Unentschieden. Das zweite Spiel prüft Eingaben und zählt Punkte.",
         learned: "Ich lernte, erst nach einem gültigen Zug den Bot spielen zu lassen.",
-        steps: ["Spielfeld zeichnen", "Züge abwechseln", "Punkte zählen"],
+        steps: [
+          "Die Sammlung mit make run starten und ein Spiel wählen.",
+          "Für Tic-Tac-Toe X oder O und ein freies Feld wählen.",
+          "Nach jedem Zug das Spielfeld mit ANSI neu zeichnen.",
+          "Vor einem Unentschieden alle Reihen, Spalten und Diagonalen prüfen.",
+          "Bei Schere, Stein, Papier die Eingabe prüfen und den Punktestand übernehmen.",
+        ],
         detail:
           "Die Sammlung startet mit make run und verwendet Java 21 und ANSI-Formatierung. Bei Tic-Tac-Toe wählt man X oder O. Das zweite Spiel behält den Punktestand über mehrere Runden.",
       },
@@ -247,7 +321,13 @@ const projects = [
         summary: "在终端里和电脑玩井字棋或石头剪刀布。",
         story: "我用字符绘制棋盘，检查连线与平局。石头剪刀布则会验证玩家输入并累计每轮得分。",
         learned: "我学会了先验证落子，再切换回合，避免无效操作让电脑多走一步。",
-        steps: ["绘制棋盘", "轮流操作", "统计得分"],
+        steps: [
+          "用 make run 启动并选择游戏。",
+          "在井字棋中选择 X 或 O 和一个空格。",
+          "玩家或电脑落子后，用 ANSI 重绘棋盘。",
+          "判定平局前检查行、列和对角线。",
+          "在石头剪刀布中检查输入并累计各轮得分。",
+        ],
         detail:
           "游戏使用 Java 21 和 ANSI 终端格式，通过 make run 启动。井字棋允许选择 X 或 O，石头剪刀布会累计多轮得分。",
       },
@@ -274,9 +354,11 @@ const projects = [
     story:
       "I built a platformer in Zig with raylib. Jump timing and collision checks determine whether the player lands on a platform or falls past it. I added sound cues and scene transitions, then used GitHub Actions to build for Windows, Linux and macOS.",
     steps: [
-      "Build the movement and collision systems",
-      "Design levels and transitions",
-      "Automate desktop builds",
+      "Sketch the gaps and landing zones before placing platforms in a level.",
+      "Use Zig’s build system to fetch raylib and launch the game locally.",
+      "Update the runner’s position each frame and check where a jump crosses a platform.",
+      "Play through the route to tune jump timing, sound cues and scene changes.",
+      "Build Windows, Linux and macOS releases through GitHub Actions on main.",
     ],
     images: ["brainix.png", "brainix-plan.webp", "setup.webp"],
     captions: ["Brainix Runner gameplay", "Early puzzle design, scene sketches and gameplay flow"],
@@ -291,7 +373,13 @@ const projects = [
           "J’ai développé les sauts, les collisions et les transitions. Les effets sonores signalent les actions du personnage. GitHub Actions produit les versions Windows, Linux et macOS.",
         learned:
           "J’ai appris à régler les sauts dans les niveaux réels, où quelques pixels changent la sensation à l’atterrissage.",
-        steps: ["Gérer les collisions", "Concevoir les niveaux", "Automatiser les builds"],
+        steps: [
+          "Dessiner les sauts et les zones de réception avant de placer les plateformes.",
+          "Récupérer raylib et lancer le jeu avec le système de compilation de Zig.",
+          "Actualiser la position à chaque image et détecter le contact avec une plateforme.",
+          "Parcourir le niveau pour ajuster les sauts, les sons et les transitions.",
+          "Compiler pour Windows, Linux et macOS avec GitHub Actions sur main.",
+        ],
         detail:
           "Chaque mise à jour réussie de la branche principale produit des exécutables prêts à jouer. Pour le développement, j’ai fixé la version de Zig à 0.16.0. Son système de compilation intègre raylib et permet de lancer le jeu en une commande.",
       },
@@ -301,7 +389,13 @@ const projects = [
           "Ich entwickelte Sprünge, Kollisionen und Szenenwechsel. Geräusche geben Rückmeldung zu Aktionen. GitHub Actions baut die Versionen für Windows, Linux und macOS.",
         learned:
           "Ich lernte, Sprünge im fertigen Level abzustimmen. Schon wenige Pixel beeinflussen die Landung.",
-        steps: ["Kollisionen prüfen", "Level entwerfen", "Builds automatisieren"],
+        steps: [
+          "Abstände und Landeflächen vor dem Platzieren der Plattformen skizzieren.",
+          "Über das Zig-Buildsystem raylib laden und das Spiel starten.",
+          "Pro Bild die Position aktualisieren und Landungen erkennen.",
+          "Beim Durchspielen Sprünge, Tonsignale und Szenenwechsel abstimmen.",
+          "Auf main per GitHub Actions für Windows, Linux und macOS bauen.",
+        ],
         detail:
           "Nach jedem erfolgreichen Push auf den Hauptbranch stehen fertige Programme bereit. Für die Entwicklung nutze ich Zig 0.16.0. Das Build-System bindet raylib ein, sodass ein Befehl das Spiel baut und startet.",
       },
@@ -310,7 +404,13 @@ const projects = [
         story:
           "我实现了跳跃、碰撞、音效和场景切换，并通过 GitHub Actions 自动构建 Windows、Linux 和 macOS 版本。",
         learned: "我学会了在实际关卡中调整跳跃手感。落地判定相差几个像素就会影响体验。",
-        steps: ["处理碰撞", "设计关卡", "自动构建"],
+        steps: [
+          "放置平台前先画出间距和落点。",
+          "用 Zig 构建系统获取 raylib 并在本地运行。",
+          "逐帧更新位置，判断角色是否落在平台上。",
+          "试玩路线，调整跳跃时机、音效和场景切换。",
+          "在 main 分支上用 GitHub Actions 构建三个桌面平台的版本。",
+        ],
         detail:
           "主分支每次成功构建后都会生成可直接运行的版本。开发环境固定使用 Zig 0.16.0，通过构建系统引入 raylib，一条命令即可编译并启动游戏。",
       },
@@ -333,7 +433,13 @@ const projects = [
     summary: "A desktop Sudoku game with a level selector and preset puzzles.",
     story:
       "I wanted to add new puzzles without rewriting the interface. The menu loads a JSON preset for the selected level. The board keeps the starting clues fixed while the number controls update the selected cell.",
-    steps: ["Load puzzle presets", "Design the menu", "Connect the controls to the grid"],
+    steps: [
+      "Store each starting grid as JSON so puzzles can change independently of the UI.",
+      "Map the difficulty buttons to the corresponding presets.",
+      "Load the selected grid and mark the original clues as read-only.",
+      "Route number input to the selected square and leave locked clues untouched.",
+      "Run zig build run and try the same move on an empty square and a fixed clue.",
+    ],
     images: ["game_menu.png", "game.png"],
     repo: "Zig_SuDoKu",
     detail:
@@ -345,7 +451,13 @@ const projects = [
           "Le menu charge une grille JSON. Les cases initiales restent fixes tandis que les commandes numériques modifient les cases libres.",
         learned:
           "J’ai appris à séparer les grilles de l’affichage pour ajouter des niveaux sans modifier le menu.",
-        steps: ["Charger les grilles", "Créer le menu", "Relier les commandes"],
+        steps: [
+          "Stocker les grilles en JSON pour les modifier sans toucher à l’interface.",
+          "Associer chaque bouton de difficulté à sa grille.",
+          "Charger la grille et verrouiller les indices de départ.",
+          "Diriger la saisie vers la case sélectionnée sans écraser les indices.",
+          "Lancer zig build run et tester un chiffre sur une case libre puis sur un indice.",
+        ],
         detail:
           "Le projet utilise Zig 0.13. Je lance une partie avec zig build run ou j’exécute directement le binaire dans zig-out/bin pour tester le parcours du choix de difficulté à la grille.",
       },
@@ -355,7 +467,13 @@ const projects = [
           "Das Menü lädt ein JSON-Rätsel. Vorgaben bleiben fest, während die Zahlensteuerung freie Felder verändert.",
         learned:
           "Ich lernte, Rätseldaten und Darstellung zu trennen, damit neue Level keine Änderungen am Menü erfordern.",
-        steps: ["Rätsel laden", "Menü gestalten", "Steuerung verbinden"],
+        steps: [
+          "Startfelder als JSON unabhängig von der Oberfläche speichern.",
+          "Jede Schwierigkeitsstufe einer Vorlage zuordnen.",
+          "Das Raster laden und Vorgaben sperren.",
+          "Zahlen nur in das ausgewählte freie Feld schreiben.",
+          "Mit zig build run starten und dieselbe Eingabe in einem freien und einem gesperrten Feld testen.",
+        ],
         detail:
           "Das Spiel nutzt Zig 0.13. Mit zig build run starte ich einen Test. Über die ausführbare Datei in zig-out/bin kann ich den gesamten Ablauf von der Levelauswahl bis zum Raster prüfen.",
       },
@@ -363,7 +481,13 @@ const projects = [
         summary: "带选关菜单和预设题目的数独游戏。",
         story: "菜单从 JSON 加载题目，固定初始数字，玩家可通过数字按钮填写空格。",
         learned: "我学会了把题目数据与绘制逻辑分开，新增题目时无需修改菜单。",
-        steps: ["加载题目", "设计菜单", "连接操作与网格"],
+        steps: [
+          "用 JSON 保存题目，让界面和题库分开。",
+          "将难度按钮关联到对应题目。",
+          "载入棋盘并锁定初始数字。",
+          "把数字写入选中的空格，保留固定提示。",
+          "执行 zig build run，分别测试空格和固定格的输入。",
+        ],
         detail:
           "项目使用 Zig 0.13。可以通过 zig build run 快速测试，也可以直接运行 zig-out/bin 中的程序，检查从选择难度到进入棋盘的完整流程。",
       },
@@ -385,9 +509,11 @@ const projects = [
     story:
       "At EPITA I studied how a C++ compiler translates a stream of tokens into an abstract syntax tree. I wrote Tiger programs that traverse linked lists and sort integer arrays. One test exposed a subtle bug in my output code. Converting a digit to a character worked for 0 through 9, but a negative value printed punctuation. The output made it easy to mistake a formatting error for a sorting error.",
     steps: [
-      "Compile and run a small Tiger program",
-      "Traverse linked lists and sort arrays",
-      "Check how signed values appear in the output",
+      "Start with a single print call to check the compiler and the executable separately.",
+      "Follow the tokens from the lexer into the parser’s abstract syntax tree.",
+      "Traverse a linked list in Tiger to exercise field access and loop conditions.",
+      "Sort an array containing negative values, zero and repeated digits.",
+      "Compare the numeric order with the printed characters to isolate the signed output bug.",
     ],
     duration: "3 months",
     example:
@@ -400,21 +526,39 @@ const projects = [
         story:
           "En équipe, nous avons étudié le passage des jetons à l’arbre syntaxique. J’ai testé des listes et des tris. Les valeurs négatives apparaissaient comme de la ponctuation à cause de la conversion en caractère.",
         learned: "J’ai appris à vérifier l’affichage des nombres avant de mettre en cause le tri.",
-        steps: ["Compiler un programme Tiger", "Trier des tableaux", "Tester les nombres négatifs"],
+        steps: [
+          "Compiler un simple appel à print puis exécuter le résultat séparément.",
+          "Suivre les jetons jusqu’à l’arbre syntaxique du parseur.",
+          "Parcourir une liste chaînée pour tester les champs et les boucles.",
+          "Trier un tableau avec nombres négatifs, zéros et doublons.",
+          "Comparer l’ordre numérique aux caractères affichés pour isoler le problème de signe.",
+        ],
       },
       de: {
         summary: "Einen C++-Compiler mit Tiger-Programmen untersuchen.",
         story:
           "Im Team untersuchten wir den Weg von Tokens zum Syntaxbaum. Ich testete Listen und Sortierverfahren. Eine Zeichenumwandlung gab negative Werte als Satzzeichen aus.",
         learned: "Ich lernte, vor der Sortierung zuerst die Zahlenausgabe zu prüfen.",
-        steps: ["Tiger-Programm kompilieren", "Arrays sortieren", "Negative Zahlen testen"],
+        steps: [
+          "Einen print-Aufruf kompilieren und das Programm getrennt starten.",
+          "Tokens bis zum abstrakten Syntaxbaum verfolgen.",
+          "Feldzugriffe und Schleifen an einer verketteten Liste testen.",
+          "Ein Array mit negativen Zahlen, Null und Duplikaten sortieren.",
+          "Reihenfolge und angezeigte Zeichen vergleichen, um den Fehler bei Vorzeichen zu finden.",
+        ],
       },
       zh: {
         summary: "通过 Tiger 程序研究 C++ 编译器前端。",
         story:
           "我们研究了如何把词法单元转换成语法树。我用链表和排序程序进行测试，发现负数被错误地转换成了标点符号。",
         learned: "我学会了在怀疑排序算法之前先检查数字输出逻辑。",
-        steps: ["编译 Tiger 程序", "排序数组", "测试负数输出"],
+        steps: [
+          "先编译一条 print 语句，再单独运行程序。",
+          "跟踪词法单元如何组成抽象语法树。",
+          "遍历链表，检查字段访问与循环条件。",
+          "对包含负数、零和重复值的数组排序。",
+          "对照数值顺序与输出字符，定位符号显示问题。",
+        ],
       },
     },
   },
@@ -438,7 +582,13 @@ const projects = [
     summary: "A bilingual release site with a trailer, downloads and a team timeline.",
     story:
       "I built the homepage, download and team pages for our EPITA project. The site introduces the game through its environments and lets visitors read about the team in English or French.",
-    steps: ["Plan the navigation", "Build the project pages", "Publish on GitHub Pages"],
+    steps: [
+      "Separate the game overview, team credits and Windows download into distinct pages.",
+      "Choose environment shots that show the island and the mountain route.",
+      "Place the trailer where visitors can see the switch from parkour to mini-games.",
+      "Link the French and English pages so visitors can follow the same route in either language.",
+      "Publish on GitHub Pages and follow the path from the homepage to the Windows release.",
+    ],
     images: ["HomePage.png"],
     repo: "IborenWebsite",
     live: "https://feove.github.io/IborenWebsite/",
@@ -451,7 +601,13 @@ const projects = [
           "J’ai construit les pages d’accueil, de téléchargement et de présentation de l’équipe. Les visiteurs découvrent le jeu en français ou en anglais avant de télécharger la version Windows.",
         learned:
           "J’ai appris à rendre le téléchargement accessible sans imposer le passage par la bande-annonce.",
-        steps: ["Organiser la navigation", "Créer les pages", "Publier sur GitHub Pages"],
+        steps: [
+          "Séparer la présentation, l’équipe et le téléchargement Windows.",
+          "Choisir des vues de l’île et de la montagne.",
+          "Montrer dans la bande-annonce l’alternance entre parcours et mini-jeux.",
+          "Relier les pages françaises et anglaises pour conserver le même parcours.",
+          "Publier sur GitHub Pages et vérifier le chemin jusqu’au téléchargement.",
+        ],
         detail:
           "Le jeu alterne parcours et mini-jeux. La bande-annonce montre ce rythme et une page dédiée propose la version Windows. GitHub Pages publie le site depuis le dépôt.",
       },
@@ -460,7 +616,13 @@ const projects = [
         story:
           "Ich erstellte Startseite, Download und Teamvorstellung. Besucher können das Spiel auf Französisch oder Englisch kennenlernen und die Windows-Version herunterladen.",
         learned: "Ich lernte, den Download auch ohne Umweg über den Trailer erreichbar zu machen.",
-        steps: ["Navigation planen", "Seiten erstellen", "Auf GitHub Pages veröffentlichen"],
+        steps: [
+          "Überblick, Team und Windows-Download auf eigene Seiten verteilen.",
+          "Bilder der Insel und des Bergwegs auswählen.",
+          "Den Wechsel zwischen Parkour und Minispielen im Trailer zeigen.",
+          "Die französischen und englischen Seiten miteinander verbinden.",
+          "Über GitHub Pages veröffentlichen und den Weg zum Download prüfen.",
+        ],
         detail:
           "Das Spiel wechselt zwischen Parkour und kurzen Minispielen. Der Trailer zeigt diesen Wechsel, die Windows-Version hat eine eigene Downloadseite. GitHub Pages stellt die Website direkt aus dem Repository bereit.",
       },
@@ -469,7 +631,13 @@ const projects = [
         story:
           "我制作了首页、下载页和团队介绍页。访客可以用法语或英语了解游戏，并下载 Windows 版本。",
         learned: "我学会了让看过预告片的访客能直接找到下载入口。",
-        steps: ["规划导航", "制作页面", "发布到 GitHub Pages"],
+        steps: [
+          "将游戏简介、团队和 Windows 下载分到不同页面。",
+          "选取岛屿和山路的截图。",
+          "用预告片展示跑酷和小游戏之间的切换。",
+          "连接法语和英语页面，保持导航一致。",
+          "发布到 GitHub Pages，从首页检查下载路径。",
+        ],
         detail:
           "游戏在跑酷关卡和短小游戏之间切换。我用预告片展示这种节奏，并为 Windows 版本制作了单独的下载页。网站通过 GitHub Pages 发布。",
       },
@@ -492,7 +660,13 @@ const projects = [
     summary: "A Minecraft extension with custom resources, crafting recipes and animated entities.",
     story:
       "I used Forge to add a bow, armor sets and an animated Ren Archer. Registering an item makes it available to the game, while resource files tell the game how to display it and which ingredients players need to craft it. I grouped the items in their own inventory tab.",
-    steps: ["Register blocks and items", "Add crafting recipes", "Package the Forge mod"],
+    steps: [
+      "Set up Forge 36.2.34 for Minecraft 1.16.5.",
+      "Register the ore, bow and armor pieces so the game can identify each one.",
+      "Connect resource files to the items and check the Ren Archer animation.",
+      "Define crafting ingredients for the Ren and Ibo armor sets.",
+      "Package the mod and check that the new items appear together in their creative tab.",
+    ],
     images: ["ren_zombie.png", "tab_equiments.png", "custom_cow.png"],
     repo: "Minecraft-Modding-IborenMod",
     detail:
@@ -504,7 +678,13 @@ const projects = [
           "Avec Forge, j’ai ajouté des armures, un arc et un archer animé. Un onglet rassemble les objets et les recettes définissent leur fabrication.",
         learned:
           "J’ai appris à suivre un objet de son enregistrement Java jusqu’à sa texture et sa recette.",
-        steps: ["Enregistrer les objets", "Ajouter les recettes", "Assembler le mod"],
+        steps: [
+          "Configurer Forge 36.2.34 pour Minecraft 1.16.5.",
+          "Enregistrer le minerai, l’arc et les pièces d’armure.",
+          "Associer les ressources aux objets et vérifier l’animation du Ren Archer.",
+          "Définir les ingrédients des armures Ren et Ibo.",
+          "Assembler le mod et vérifier les objets dans leur onglet créatif.",
+        ],
         detail:
           "Le mod cible Minecraft 1.16.5 avec Forge 36.2.34. J’ai ajouté un minerai, les recettes des armures Ren et Ibo et un groupe dans l’inventaire créatif pour examiner les objets avant de les fabriquer.",
       },
@@ -514,7 +694,13 @@ const projects = [
           "Mit Forge fügte ich Rüstungen, einen Bogen und einen animierten Bogenschützen hinzu. Ein eigener Reiter bündelt die Gegenstände und Rezepte regeln die Herstellung.",
         learned:
           "Ich lernte, fehlende Gegenstände von der Java-Registrierung bis zur Textur und zum Rezept zu verfolgen.",
-        steps: ["Gegenstände registrieren", "Rezepte ergänzen", "Mod paketieren"],
+        steps: [
+          "Forge 36.2.34 für Minecraft 1.16.5 einrichten.",
+          "Erz, Bogen und Rüstungsteile registrieren.",
+          "Ressourcen zuordnen und die Animation des Ren Archer prüfen.",
+          "Rezepte für die Rüstungen Ren und Ibo festlegen.",
+          "Die Mod paketieren und den eigenen Kreativ-Tab prüfen.",
+        ],
         detail:
           "Die Mod läuft mit Minecraft 1.16.5 und Forge 36.2.34. Ich ergänzte ein Erz, Rezepte für Ren- und Ibo-Rüstungen und eine Gruppe im Kreativinventar, in der sich die Gegenstände vorab ansehen lassen.",
       },
@@ -523,7 +709,13 @@ const projects = [
         story:
           "我用 Forge 加入盔甲、弓和带动画的弓箭手。物品集中在单独的标签页中，合成配方决定制作方式。",
         learned: "我学会了从 Java 注册逻辑一路排查到贴图与合成配方。",
-        steps: ["注册物品", "添加配方", "打包模组"],
+        steps: [
+          "为 Minecraft 1.16.5 配置 Forge 36.2.34。",
+          "注册矿石、弓和盔甲部件。",
+          "关联资源文件并检查 Ren Archer 的动画。",
+          "定义 Ren 和 Ibo 套装的合成材料。",
+          "打包模组，在创造模式的专属标签页核对物品。",
+        ],
         detail:
           "模组面向 Minecraft 1.16.5 和 Forge 36.2.34。我加入了自定义矿石、Ren 和 Ibo 盔甲配方，以及用于预览物品的创造模式分组。",
       },
@@ -546,9 +738,11 @@ const projects = [
     story:
       "In our first chapter, the player explores a forest and trades items with villagers. I worked on the route through the forest, the mountain level and the inventory interface. Each trade had to remove the old item and update the visible slots together. I also made the bilingual Iboren website for the release.",
     steps: [
-      "Lay out the forest paths and landmarks on the island.",
-      "Build a route through the snowy mountain pass.",
-      "Keep inventory icons in sync with each trade.",
+      "Place landmarks along the forest route so players can find their way back to a villager.",
+      "Lay out the mountain pass and check the approach to each snowy platform.",
+      "Show the item a villager wants before the player commits to a trade.",
+      "Remove the offered item and refresh the inventory slots in the same interaction.",
+      "Replay the route after each exchange to check the next quest item is visible.",
     ],
     images: ["island.png", "mountain.png", "trade.webp", "beach.webp", "trail.webp"],
     captions: [
@@ -568,7 +762,13 @@ const projects = [
           "J’ai conçu des parcours en forêt et en montagne, ainsi que l’interface de l’inventaire. Lors d’un échange avec un villageois, les objets et leurs icônes doivent changer ensemble.",
         learned:
           "J’ai appris à traiter le retrait, l’ajout et la mise à jour des icônes comme une seule opération.",
-        steps: ["Tracer les chemins en forêt", "Créer le col enneigé", "Synchroniser les échanges"],
+        steps: [
+          "Placer des repères en forêt pour retrouver les villageois.",
+          "Tracer le col et vérifier l’accès aux plateformes enneigées.",
+          "Montrer l’objet demandé avant de valider l’échange.",
+          "Retirer l’objet donné et actualiser les cases dans la même interaction.",
+          "Rejouer le parcours pour vérifier que le nouvel objet de quête apparaît.",
+        ],
       },
       de: {
         summary: "Ein Abenteuer durch Wald und Gebirge von einem Viererteam.",
@@ -576,14 +776,26 @@ const projects = [
           "Ich gestaltete Waldwege, Bergpassagen und die Inventaranzeige. Beim Tausch mit Dorfbewohnern müssen sich Gegenstände und Symbole gemeinsam ändern.",
         learned:
           "Ich lernte, Entfernen, Hinzufügen und Aktualisieren der Symbole als einen Vorgang zu behandeln.",
-        steps: ["Waldwege anlegen", "Bergpass gestalten", "Inventar synchronisieren"],
+        steps: [
+          "Im Wald Orientierungspunkte für den Rückweg zum Dorf setzen.",
+          "Den Bergpass anlegen und die Zugänge zu verschneiten Plattformen prüfen.",
+          "Vor dem Tausch den gewünschten Gegenstand anzeigen.",
+          "Das abgegebene Objekt entfernen und die Inventarplätze sofort aktualisieren.",
+          "Nach dem Tausch prüfen, ob der nächste Questgegenstand sichtbar ist.",
+        ],
       },
       zh: {
         summary: "四人合作开发的森林与山地冒险游戏。",
         story:
           "我参与设计了森林路线、山地关卡和背包界面。与村民交易时，物品和对应图标必须同步更新。",
         learned: "我学会了把移除旧物品、添加新物品和刷新图标视为一次操作。",
-        steps: ["规划森林路线", "搭建雪山关卡", "同步背包物品"],
+        steps: [
+          "在森林沿途设置地标，方便玩家返回村民身边。",
+          "设计山口路线，检查积雪平台的入口。",
+          "交易前显示村民需要的物品。",
+          "移除交出的物品并同步刷新背包栏。",
+          "重新走一遍路线，确认新任务物品可见。",
+        ],
       },
     },
   },
@@ -602,9 +814,11 @@ const projects = [
     story:
       "A pipe inside quotes is ordinary text. Outside quotes it connects two processes. The shell makes that distinction while parsing, then connects the commands through file descriptors and waits for them to finish.",
     steps: [
-      "Tokenize quoted and unquoted words.",
-      "Parse the pipeline into a syntax tree.",
-      "Connect the processes and collect their exit status.",
+      "Read the command line and track whether each character is inside quotes.",
+      "Keep a quoted pipe in its argument and split at an unquoted pipe.",
+      "Build a syntax tree that attaches output redirection to the right command.",
+      "Connect the writer and reader with a pipe and close unused descriptors.",
+      "Wait for the children and check the final status and redirected output.",
     ],
     images: [],
     example: "$ ./42sh\n$ echo hello | tr a-z A-Z > out\n$ cat out\nHELLO\n$ exit",
@@ -615,7 +829,13 @@ const projects = [
         story:
           "Dans notre shell, une barre verticale entre guillemets reste du texte. Ailleurs, elle relie deux processus. L’analyseur identifie ce rôle avant de brancher les descripteurs.",
         learned: "J’ai appris qu’un seul descripteur d’écriture oublié peut bloquer le lecteur.",
-        steps: ["Décomposer la commande", "Construire l’arbre syntaxique", "Relier les processus"],
+        steps: [
+          "Lire la commande en suivant les ouvertures et fermetures de guillemets.",
+          "Conserver la barre verticale entre guillemets et séparer les commandes ailleurs.",
+          "Rattacher la redirection à la bonne commande dans l’arbre syntaxique.",
+          "Relier les processus par un tube et fermer les descripteurs inutiles.",
+          "Attendre les processus fils et vérifier le statut et le fichier produit.",
+        ],
       },
       de: {
         summary: "Eine Unix-Shell mit Pipes und Umleitungen.",
@@ -623,16 +843,30 @@ const projects = [
           "In unserer Shell bleibt ein senkrechter Strich in Anführungszeichen Text. Sonst verbindet er Prozesse. Der Parser erkennt den Unterschied vor der Ausführung.",
         learned:
           "Ich lernte, dass ein offenes Schreibende den Leser einer Pipe unbegrenzt warten lassen kann.",
-        steps: ["Befehl zerlegen", "Syntaxbaum aufbauen", "Prozesse verbinden"],
+        steps: [
+          "Die Befehlszeile lesen und Anführungszeichen verfolgen.",
+          "Ein zitiertes Pipe-Zeichen als Text behandeln, sonst die Befehle trennen.",
+          "Die Umleitung im Syntaxbaum dem passenden Befehl zuordnen.",
+          "Die Prozesse verbinden und unbenutzte Deskriptoren schließen.",
+          "Auf die Kindprozesse warten und Status sowie Ausgabedatei prüfen.",
+        ],
       },
       zh: {
         summary: "支持管道和重定向的 Unix Shell。",
         story:
           "在我们的 Shell 中，引号内的竖线是文本，引号外的竖线连接进程。解析器识别含义后，再连接对应的文件描述符。",
         learned: "我学会了关闭不用的管道端，否则读进程可能一直等不到文件结束。",
-        steps: ["拆分命令", "构建语法树", "连接进程"],
+        steps: [
+          "读取命令行，记录字符是否位于引号内。",
+          "保留引号中的竖线，在引号外的竖线处分割命令。",
+          "构建语法树，把重定向关联到相应命令。",
+          "用管道连接读写进程，关闭多余的描述符。",
+          "等待子进程结束并检查退出状态和输出文件。",
+        ],
       },
     },
+    snippet:
+      "#include <stdbool.h>\n\nbool separates_commands(char ch, bool quoted) {\n    return ch == '|' && !quoted;\n}",
   },
   {
     title: "Minimake",
@@ -649,9 +883,11 @@ const projects = [
     story:
       "Minimake follows each target’s dependencies and compares file timestamps to decide which recipes to run. For a clean self-build, a copy of the tool runs the recipes while the original binary is rebuilt.",
     steps: [
-      "Parse variables, targets and recipes.",
-      "Visit prerequisites before their targets.",
-      "Use the new binary to check the build again.",
+      "Read variables and associate each recipe with its target.",
+      "Follow prerequisites from the requested binary down to the source files.",
+      "Compare timestamps and rebuild missing targets or those with newer inputs.",
+      "Use a separate copy of Minimake to clean and rebuild the original executable.",
+      "Run the rebuilt binary again without edits to check that no recipe needs to run.",
     ],
     images: [],
     example:
@@ -664,7 +900,13 @@ const projects = [
           "Minimake visite les dépendances avant chaque cible et compare les dates de modification. Une copie du programme pilote sa propre reconstruction à partir du Minimakefile.",
         learned:
           "J’ai appris à relancer la compilation sans changement pour repérer le travail inutile.",
-        steps: ["Analyser le fichier", "Parcourir les dépendances", "Tester la reconstruction"],
+        steps: [
+          "Lire les variables et associer chaque recette à sa cible.",
+          "Remonter les dépendances du binaire jusqu’aux sources.",
+          "Recréer les cibles absentes ou plus anciennes que leurs dépendances.",
+          "Utiliser une copie de Minimake pour nettoyer puis reconstruire l’exécutable.",
+          "Relancer le binaire sans modification et vérifier qu’aucune recette ne s’exécute.",
+        ],
       },
       de: {
         summary: "Ein Build-Werkzeug, das sich selbst bauen kann.",
@@ -672,16 +914,30 @@ const projects = [
           "Minimake besucht zuerst die Abhängigkeiten und vergleicht Zeitstempel. Eine Kopie des Programms baut das Original anhand des Minimakefile neu.",
         learned:
           "Ich lernte, unnötige Arbeit durch einen zweiten Lauf ohne Änderungen zu erkennen.",
-        steps: ["Datei einlesen", "Abhängigkeiten auflösen", "Selbstbau testen"],
+        steps: [
+          "Variablen lesen und Rezepte den Zielen zuordnen.",
+          "Abhängigkeiten vom Programm bis zu den Quellen verfolgen.",
+          "Fehlende Ziele und solche mit neueren Eingaben neu bauen.",
+          "Mit einer Kopie von Minimake das Original entfernen und neu bauen.",
+          "Ohne Änderungen erneut starten und prüfen, dass kein Rezept läuft.",
+        ],
       },
       zh: {
         summary: "能够编译自身的构建工具。",
         story:
           "Minimake 先遍历依赖，再比较时间戳。构建自身时，由程序副本读取 Minimakefile 并重新生成原程序。",
         learned: "我学会了通过不改动源码的第二次构建来发现多余的编译步骤。",
-        steps: ["解析文件", "遍历依赖", "测试自构建"],
+        steps: [
+          "读取变量并把构建命令关联到目标。",
+          "从可执行文件沿依赖关系追溯到源文件。",
+          "比较时间戳，重建缺失或早于依赖项的目标。",
+          "用 Minimake 的副本清理并重新构建原程序。",
+          "不改动文件再次运行，确认没有重复构建。",
+        ],
       },
     },
+    snippet:
+      "#include <stdbool.h>\n#include <time.h>\n\nbool needs_build(bool missing, time_t target,\n                 time_t newest_input) {\n    return missing || newest_input > target;\n}",
   },
   {
     title: "Malloc",
@@ -698,9 +954,11 @@ const projects = [
     story:
       "The allocator requests memory from Linux in regions and divides them into smaller blocks. Tracking the size and availability of each block lets later allocations reuse space released by free.",
     steps: [
-      "Map regions and align each allocation.",
-      "Track free space and preserve data when resizing.",
-      "Check the four exported functions.",
+      "Round each request up to an aligned size and guard against arithmetic overflow.",
+      "Look for a free block before asking Linux for another memory region.",
+      "Record the block size and mark it available again when free is called.",
+      "Check that calloc returns zeroed bytes and realloc preserves the overlapping data.",
+      "Inspect the shared library with nm to confirm that only the four allocation functions are exported.",
     ],
     images: [],
     example:
@@ -713,7 +971,13 @@ const projects = [
           "L’allocateur réserve des régions sous Linux et les découpe en blocs. La taille et l’état de chaque bloc permettent de réutiliser la mémoire libérée.",
         learned:
           "J’ai appris à compter les métadonnées et l’alignement dans l’espace nécessaire à chaque allocation.",
-        steps: ["Aligner les blocs", "Suivre les zones libres", "Vérifier les symboles exportés"],
+        steps: [
+          "Arrondir la taille pour respecter l’alignement sans débordement.",
+          "Chercher un bloc libre avant de demander une région à Linux.",
+          "Mémoriser la taille et rendre le bloc disponible lors de free.",
+          "Vérifier les zéros de calloc et les données conservées par realloc.",
+          "Contrôler avec nm que la bibliothèque n’exporte que les quatre fonctions.",
+        ],
       },
       de: {
         summary: "Eine Bibliothek zur Speicherverwaltung in C.",
@@ -721,15 +985,29 @@ const projects = [
           "Der Allokator teilt Linux-Speicherbereiche in Blöcke. Größe und Belegungsstatus zeigen, welche Blöcke wiederverwendbar sind.",
         learned:
           "Ich lernte, bei der Größenberechnung auch Ausrichtung und Verwaltungsdaten einzubeziehen.",
-        steps: ["Blöcke ausrichten", "Freien Speicher erfassen", "Exporte prüfen"],
+        steps: [
+          "Die Größe auf die nächste Ausrichtung aufrunden und Überläufe abfangen.",
+          "Vor einer neuen Speicheranforderung an Linux einen freien Block suchen.",
+          "Die Größe speichern und den Block bei free wieder freigeben.",
+          "Nullbytes bei calloc und erhaltene Daten bei realloc prüfen.",
+          "Mit nm prüfen, dass die Bibliothek nur die vier Funktionen exportiert.",
+        ],
       },
       zh: {
         summary: "用 C 分配和复用内存的动态库。",
         story: "分配器向 Linux 申请内存区域并划分为块，记录大小和占用情况，以便复用已释放的空间。",
         learned: "我学会了在计算空间需求时同时考虑数据、对齐和元数据。",
-        steps: ["对齐内存块", "跟踪空闲空间", "检查导出函数"],
+        steps: [
+          "按对齐要求向上取整，检查算术溢出。",
+          "向 Linux 申请内存前先查找空闲块。",
+          "记录块大小，在 free 时标记为可复用。",
+          "验证 calloc 清零以及 realloc 保留原有数据。",
+          "用 nm 确认共享库只导出四个分配函数。",
+        ],
       },
     },
+    snippet:
+      "#include <stddef.h>\n#include <stdint.h>\n\nsize_t aligned_size(size_t bytes) {\n    size_t unit = _Alignof(max_align_t);\n    if (bytes > SIZE_MAX - (unit - 1))\n        return 0;\n    return (bytes + unit - 1) / unit * unit;\n}",
   },
   {
     title: "HTTPD",
@@ -746,9 +1024,11 @@ const projects = [
     story:
       "The server reads an HTTP request from a TCP socket and resolves the requested path under its document root. A GET request returns the file with its headers. A HEAD request returns only the headers.",
     steps: [
-      "Accept a connection and read the request.",
-      "Parse the method, path and headers.",
-      "Send a response with the correct status and body length.",
+      "Accept a TCP connection and collect bytes until the header terminator arrives.",
+      "Read the method, request path and HTTP version from the first line.",
+      "Resolve the requested file under the document root and choose a status code.",
+      "Write the headers with the file size in bytes and omit the body for HEAD.",
+      "Compare GET and HEAD with curl to check that both report the same length.",
     ],
     images: [],
     example:
@@ -760,23 +1040,43 @@ const projects = [
         story:
           "Le serveur lit une requête TCP, analyse son chemin et trouve le fichier dans la racine du site. GET envoie le contenu et les en-têtes, HEAD uniquement les en-têtes.",
         learned: "J’ai appris à vérifier les en-têtes séparément du corps de la réponse.",
-        steps: ["Lire la requête", "Analyser les en-têtes", "Envoyer la réponse"],
+        steps: [
+          "Accepter une connexion TCP et lire jusqu’à la fin des en-têtes.",
+          "Extraire la méthode, le chemin et la version HTTP de la première ligne.",
+          "Chercher le fichier sous la racine du serveur et choisir le statut.",
+          "Indiquer la taille en octets et omettre le corps pour HEAD.",
+          "Comparer GET et HEAD avec curl pour vérifier la longueur annoncée.",
+        ],
       },
       de: {
         summary: "Ein HTTP-Server für statische Dateien.",
         story:
           "Der Server liest die Anfrage über TCP und sucht die Datei im Webverzeichnis. GET liefert Header und Inhalt, HEAD nur die Header.",
         learned: "Ich lernte, die Header unabhängig vom Inhalt der Antwort zu testen.",
-        steps: ["Anfrage lesen", "Header auswerten", "Antwort senden"],
+        steps: [
+          "TCP-Verbindung annehmen und bis zum Ende der Kopfzeilen lesen.",
+          "Methode, Pfad und HTTP-Version aus der ersten Zeile lesen.",
+          "Die Datei unterhalb des Stammverzeichnisses suchen und den Status wählen.",
+          "Die Dateigröße in Bytes angeben und bei HEAD den Inhalt weglassen.",
+          "Die Längenangaben von GET und HEAD mit curl vergleichen.",
+        ],
       },
       zh: {
         summary: "提供静态文件的 HTTP 服务器。",
         story:
           "服务器从 TCP 连接读取请求，在网站根目录下定位文件。GET 返回响应头和内容，HEAD 只返回响应头。",
         learned: "我学会了单独测试响应头，确保 HEAD 与 GET 描述同一个文件。",
-        steps: ["读取请求", "解析请求头", "发送响应"],
+        steps: [
+          "接受 TCP 连接，读取到请求头结束标记。",
+          "从请求行解析方法、路径和 HTTP 版本。",
+          "在文档根目录下查找文件并选择状态码。",
+          "写入以字节计的长度，处理 HEAD 时省略正文。",
+          "用 curl 对比 GET 与 HEAD 返回的长度。",
+        ],
       },
     },
+    snippet:
+      '#include <stdio.h>\n#include <string.h>\n\nvoid send_ok(FILE *out, const char *method,\n             const char *body) {\n    size_t n = strlen(body);\n    fprintf(out, "HTTP/1.1 200 OK\\r\\n");\n    fprintf(out, "Content-Length: %zu\\r\\n\\r\\n", n);\n    if (strcmp(method, "GET") == 0)\n        fwrite(body, 1, n, out);\n}',
   },
   {
     title: "Ping",
@@ -792,9 +1092,11 @@ const projects = [
     story:
       "The CityTrip prototype takes travelers from a destination and budget to a booking confirmation. The Ping backend stores accounts in PostgreSQL and keeps files on disk. After sign-in, the API checks the caller’s token and permissions before handling a request. File operations stay inside a configured root directory.",
     steps: [
-      "Store user accounts and roles.",
-      "Authenticate requests with JSON Web Tokens.",
-      "Create, read, rename and delete files and folders.",
+      "Map the CityTrip prototype from destination and budget selection to booking confirmation.",
+      "Store accounts and role assignments in PostgreSQL.",
+      "Authenticate a user and issue a JSON Web Token for later requests.",
+      "Check permissions and keep file paths within the configured storage root.",
+      "Create a folder, rename a file and check the result before deleting it.",
     ],
     images: ["citytrip.webp", "login.webp", "search.webp"],
     captions: [
@@ -810,7 +1112,13 @@ const projects = [
           "Notre maquette va du choix d’une destination à la confirmation. L’API Quarkus stocke les comptes dans PostgreSQL et les fichiers sur disque. Elle contrôle les droits à chaque requête.",
         learned:
           "J’ai appris à distinguer l’identité de l’utilisateur des actions qu’il est autorisé à réaliser.",
-        steps: ["Gérer les comptes", "Valider les jetons JWT", "Gérer les fichiers"],
+        steps: [
+          "Décrire le parcours CityTrip du choix du budget à la confirmation.",
+          "Enregistrer comptes et rôles dans PostgreSQL.",
+          "Authentifier l’utilisateur et émettre un jeton JWT.",
+          "Vérifier les droits et limiter les chemins à la racine configurée.",
+          "Créer un dossier, renommer un fichier et vérifier le résultat avant suppression.",
+        ],
       },
       de: {
         summary: "CityTrip, ein Reiseprototyp mit Buchungsablauf und Java-API.",
@@ -818,14 +1126,89 @@ const projects = [
           "Unser Prototyp führt von der Zielwahl bis zur Bestätigung. Die Quarkus-API speichert Konten in PostgreSQL und Dateien auf der Festplatte. Sie prüft die Rechte bei jeder Anfrage.",
         learned:
           "Ich lernte, die Identität eines Nutzers von seinen Zugriffsrechten zu unterscheiden.",
-        steps: ["Konten verwalten", "JWT prüfen", "Dateien verwalten"],
+        steps: [
+          "Den CityTrip-Ablauf von der Budgetwahl bis zur Buchung abbilden.",
+          "Konten und Rollen in PostgreSQL speichern.",
+          "Benutzer anmelden und ein JWT ausstellen.",
+          "Rechte prüfen und Dateipfade auf das Stammverzeichnis beschränken.",
+          "Ordner anlegen, Datei umbenennen und das Ergebnis vor dem Löschen prüfen.",
+        ],
       },
       zh: {
         summary: "CityTrip 旅行预订原型与 Java API。",
         story:
           "我们的原型从选择目的地一直到确认预订。Quarkus API 将账户保存在 PostgreSQL 中，文件存放在磁盘上，并逐次检查请求权限。",
         learned: "我学会了区分身份验证和授权。登录成功并不代表用户可以执行所有操作。",
-        steps: ["管理账户", "验证 JWT", "管理文件"],
+        steps: [
+          "梳理 CityTrip 从选择目的地和预算到确认预订的流程。",
+          "在 PostgreSQL 中保存账号和角色。",
+          "验证用户身份并签发 JWT。",
+          "检查权限，把路径限制在指定存储目录内。",
+          "创建文件夹、重命名文件并在删除前检查结果。",
+        ],
+      },
+    },
+  },
+  {
+    title: "NeuroTraffic",
+    developing: true,
+    mark: "traffic",
+    team: 1,
+    category: "Tools",
+    languages: ["cplusplus", "python"],
+    skills: "C++ · Python",
+    summary: "A traffic simulator for testing how adaptive signals affect waiting times.",
+    story:
+      "I’m building a road network simulator to compare fixed traffic lights with adaptive timing. The plan is to run both approaches on the same roads with the same vehicle arrivals, then compare waiting times and queue lengths.",
+    learned:
+      "Can I shorten a queue at one junction without moving the traffic jam to the next one?",
+    steps: [
+      "Represent junctions as nodes and one-way road segments as directed edges.",
+      "Choose a repeatable vehicle arrival schedule for one small network.",
+      "Run a fixed signal cycle and record queue lengths at each junction.",
+      "Replay the same arrivals with signal timing that responds to waiting vehicles.",
+      "Compare average delays and the longest queues to see whether congestion moves elsewhere.",
+    ],
+    images: [],
+    translations: {
+      fr: {
+        summary: "Un simulateur pour mesurer l’effet des feux adaptatifs sur le temps d’attente.",
+        story:
+          "Je développe un simulateur routier pour comparer des feux à cycle fixe et des feux adaptatifs. Sur un même réseau, avec les mêmes arrivées de véhicules, je comparerai les temps d’attente et la longueur des files.",
+        learned: "Comment réduire la file à un carrefour sans reporter le bouchon au suivant ?",
+        steps: [
+          "Modéliser les carrefours et les routes par un graphe orienté.",
+          "Définir un scénario reproductible d’arrivée des véhicules.",
+          "Mesurer les files avec des feux à cycle fixe.",
+          "Rejouer le scénario avec des feux adaptés aux véhicules en attente.",
+          "Comparer les attentes moyennes et les files maximales pour repérer les reports de trafic.",
+        ],
+      },
+      de: {
+        summary: "Ein Simulator zur Untersuchung adaptiver Ampelschaltungen.",
+        story:
+          "Ich entwickle einen Verkehrssimulator, um feste und adaptive Ampelphasen bei gleichen Straßen und Fahrzeugankünften zu vergleichen. Dabei möchte ich Wartezeiten und Staulängen messen.",
+        learned: "Wie lässt sich ein Stau abbauen, ohne ihn zur nächsten Kreuzung zu verlagern?",
+        steps: [
+          "Kreuzungen als Knoten und Straßen als gerichtete Kanten modellieren.",
+          "Für ein kleines Netz einen wiederholbaren Zufluss festlegen.",
+          "Die Warteschlangen bei festen Ampelphasen messen.",
+          "Den gleichen Zufluss mit bedarfsabhängigen Ampeln simulieren.",
+          "Mittlere Wartezeiten und maximale Staulängen vergleichen, um Verlagerungen zu erkennen.",
+        ],
+      },
+      zh: {
+        summary: "用交通仿真测试自适应信号灯对等待时间的影响。",
+        story:
+          "我正在开发道路交通模拟器，计划在相同路网和车流条件下对比固定配时与自适应信号灯，测量车辆等待时间和排队长度。",
+        learned: "怎样缩短一个路口的排队时间，同时避免把拥堵转移到下一个路口？",
+        steps: [
+          "用节点表示路口，用有向边表示路段。",
+          "为小型路网设置可重复的车辆到达时间表。",
+          "采用固定配时，记录各路口的队列长度。",
+          "保持车流不变，根据等待车辆数量调整信号。",
+          "比较平均等待时间和最长队列，检查拥堵是否转移。",
+        ],
       },
     },
   },

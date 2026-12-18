@@ -1,4 +1,40 @@
 const messages = {
+  copyEmail: {
+    en: "Copy email address",
+    fr: "Copier l’adresse e-mail",
+    de: "E-Mail-Adresse kopieren",
+    zh: "复制邮箱地址",
+  },
+  copied: { en: "Copied", fr: "Copié", de: "Kopiert", zh: "已复制" },
+  copyFailed: {
+    en: "Select and copy",
+    fr: "Sélectionner et copier",
+    de: "Markieren und kopieren",
+    zh: "请选择并复制",
+  },
+  sample: {
+    en: "C example · simplified",
+    fr: "Exemple simplifié en C",
+    de: "Vereinfachtes C-Beispiel",
+    zh: "C 语言简化示例",
+  },
+  aim: {
+    en: "What I’m exploring",
+    fr: "Ce que j’explore",
+    de: "Meine Fragestellung",
+    zh: "研究方向",
+  },
+  goal: {
+    en: "Development plan",
+    fr: "Plan de développement",
+    de: "Entwicklungsplan",
+    zh: "开发计划",
+  },
+  updated: { en: "Updated", fr: "Mis à jour le", de: "Stand", zh: "更新于" },
+  more: { en: "More", fr: "Plus", de: "Mehr", zh: "多" },
+  less: { en: "Less", fr: "Moins", de: "Weniger", zh: "少" },
+  contributions: { en: "contributions", fr: "contributions", de: "Beiträge", zh: "次贡献" },
+  developing: { en: "In development", fr: "En développement", de: "In Entwicklung", zh: "开发中" },
   projects: {
     en: "Projects",
     fr: "Projets",
@@ -227,12 +263,7 @@ const messages = {
     de: "Ein Semester lang studierte ich Informatik auf Englisch, unter anderem mobile Entwicklung und Betriebssysteme.",
     zh: "我用英语学习了一学期的计算机科学，课程包括移动开发和操作系统。",
   },
-  graduation: {
-    en: "2023 – 2028 expected",
-    fr: "2023 – 2028 (prévu)",
-    de: "2023 – 2028 (geplant)",
-    zh: "2023 – 预计 2028 年",
-  },
+  graduation: { en: "2023 – 2028", fr: "2023 – 2028", de: "2023 – 2028", zh: "2023 – 2028" },
   epita: {
     en: "EPITA · Lyon, France",
     fr: "EPITA · Lyon, France",

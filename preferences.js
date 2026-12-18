@@ -51,13 +51,18 @@ function setTheme(dark) {
 
 function translatePage() {
   document.documentElement.lang = lang;
-  get("#locale").value = lang;
+  updateMenus();
+  const email = get("nav .email");
+  email.title = tr("copyEmail");
+  email.setAttribute("aria-label", email.title + " · " + email.querySelector("span").textContent);
+  drawHistory();
   get("#locale").setAttribute("aria-label", tr("language"));
   get("form button").setAttribute("aria-label", tr("close"));
   get(".sprite").setAttribute("aria-label", tr("found"));
   get("#categories").setAttribute("aria-label", tr("projects"));
   for (const key of ["projects", "experience"]) {
-    const link = get('nav a[href="#' + key + '"]');
+    const link = get('nav > a[href="#' + key + '"]');
+    link.querySelector("span").textContent = tr(key);
     link.title = tr(key);
     link.setAttribute("aria-label", link.title);
   }
@@ -96,11 +101,6 @@ function translatePage() {
   setTheme(loadSetting("theme") === "dark");
 }
 
-get("#locale").onchange = (e) => {
-  lang = e.target.value;
-  saveSetting("language", lang);
-  translatePage();
-};
 get("#theme").onclick = () => {
   const dark = document.documentElement.dataset.theme !== "dark";
   setTheme(dark);

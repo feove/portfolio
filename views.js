@@ -27,12 +27,10 @@ function teamIcons(p) {
   return `<span class="team" role="img" aria-label="${tr("team")} · ${p.team}" title="${tr("team")} · ${p.team}">${person.repeat(p.team)}</span>`;
 }
 
-
 function month(value) {
   const [year, number] = value.split("-");
   return new Date(year, number - 1).toLocaleDateString(lang, { month: "short", year: "numeric" });
 }
-
 
 function dates(project) {
   if (project.duration) {
@@ -48,7 +46,6 @@ function dates(project) {
   return month(project.start) + " – " + month(project.end);
 }
 
-
 const languageNames = {
   java: "Java",
   typescript: "TypeScript",
@@ -62,12 +59,12 @@ const languageNames = {
   c: "C",
 };
 function projectMeta(project) {
+  if (project.developing) return `<span class="in-progress">${tr("developing")}</span>`;
   const school = project.epita
     ? '<span class="school"><img src="media/epita.webp" alt="">EPITA</span>'
     : "";
   return school + (project.start ? (school ? " · " : "") + dates(project) : "");
 }
-
 
 function projectFooter(project) {
   const icons = project.languages
@@ -76,16 +73,16 @@ function projectFooter(project) {
         `<img src="media/lang/${key}.svg" alt="${languageNames[key]}" title="${languageNames[key]}">`,
     )
     .join("");
+  if (project.developing)
+    return `<span class="stats"><span></span><span class="langs">${icons}</span></span>`;
   return `<span class="stats"><span class="loc" title="${tr("estimate")}" aria-label="${tr("estimate")} · ${project.estimatedLines}">${project.estimatedLines.toLocaleString(lang)} ${tr("lines")}</span><span class="langs">${icons}</span></span>`;
 }
-
 
 function example(project) {
   const code = document.createElement("code");
   code.textContent = project.example;
   return `<div class="example"><pre>${code.outerHTML}</pre></div>`;
 }
-
 
 function projectLinks(project) {
   const links = [];
@@ -100,8 +97,8 @@ function projectLinks(project) {
     .join("");
 }
 
-
 function projectGallery(project) {
+  if (project.developing) return "";
   if (project.example) return example(project);
 
   const gallery = project.images.map(
@@ -117,7 +114,6 @@ function projectGallery(project) {
   return lead + `<div class="gallery">${gallery.join("")}</div>`;
 }
 
-
 function trailerPlayer(project) {
   return project.trailer
     ? `<h3>Treashunt · ${tr("trailer")}</h3>${
@@ -128,7 +124,6 @@ function trailerPlayer(project) {
     : "";
 }
 
-
 function openPost(project) {
   get("article").innerHTML = `
     <small>${cat(project.category)} · ${projectMeta(project)}</small>
@@ -138,16 +133,16 @@ function openPost(project) {
     ${languageChart(project)}
     <p>${project.story}</p>
     ${project.detail ? `<p>${project.detail}</p>` : ""}
-    <aside class="lesson"><h3>${tr("lesson")}</h3><p>${project.learned}</p></aside>
+    <aside class="lesson"><h3>${tr(project.developing ? "aim" : "lesson")}</h3><p>${project.learned}</p></aside>
     ${projectGallery(project)}
     ${trailerPlayer(project)}
-    <h3>${tr("steps")}</h3>
+    <h3>${tr(project.developing ? "goal" : "steps")}</h3>
     <ol>${project.steps.map((step) => `<li>${step}</li>`).join("")}</ol>
+    ${project.snippet ? `<h3>${tr("sample")}</h3>${example({ example: project.snippet })}` : ""}
     `;
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-
 
 dialog.onclose = () => get("article").replaceChildren();
 dialog.onclick = (event) => {

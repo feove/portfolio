@@ -43,6 +43,35 @@ function projectCard(item) {
   return card;
 }
 
+const preferred = [
+  "Brainix Runner",
+  "Sendix",
+  "Zig Sudoku",
+  "Ping",
+  "Linux-Hantype",
+  "Iboren Mod",
+  "Treashunt",
+  "Iboren Website",
+  "NeuroTraffic",
+];
+
+function rank(project) {
+  const index = preferred.indexOf(project.title);
+  return index < 0 ? preferred.length : index;
+}
+
+const cardObserver =
+  "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting, intersectionRatio } of entries) {
+            target.classList.toggle("offscreen", !isIntersecting || intersectionRatio < 0.025);
+          }
+        },
+        { threshold: [0, 0.025, 0.08] },
+      )
+    : null;
+
 function selectCategory(category) {
   active = category;
 
@@ -52,13 +81,21 @@ function selectCategory(category) {
 
   const visible = projects
     .filter((item) => category === "All" || item.category === category)
-    .sort((a, b) => (b.end || "").localeCompare(a.end || ""));
+    .sort((a, b) => {
+      const priority = category === "All" ? rank(a) - rank(b) : 0;
+      return priority || (b.end || "").localeCompare(a.end || "");
+    });
 
   get("#count").textContent = visible.length;
-  get("#posts").replaceChildren(...visible.map(projectCard));
+  cardObserver?.disconnect();
+  const cards = visible.map(projectCard);
+  get("#posts").replaceChildren(...cards);
+  if (cardObserver) for (const card of cards) cardObserver.observe(card);
+  updateScrollbar();
 }
 
 translatePage();
+refreshHistory();
 
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const reveal = new IntersectionObserver((entries) => {
@@ -103,10 +140,11 @@ function scrollToSection(event) {
     return;
   }
 
+  const duration = Math.min(1150, 380 + Math.sqrt(Math.abs(end - start)) * 9);
   const started = performance.now();
   function tick(now) {
-    const elapsed = Math.min(1, Math.max(0, (now - started) / 340));
-    const eased = 1 - (1 - elapsed) ** 3;
+    const elapsed = Math.min(1, Math.max(0, (now - started) / duration));
+    const eased = (1 - Math.cos(Math.PI * elapsed)) / 2;
     window.scrollTo(0, start + (end - start) * eased);
     if (elapsed < 1) scrollFrame = requestAnimationFrame(tick);
   }
@@ -114,7 +152,7 @@ function scrollToSection(event) {
   scrollFrame = requestAnimationFrame(tick);
 }
 
-document.querySelectorAll('nav > a[href^="#"]').forEach((link) => {
+document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
   link.addEventListener("click", scrollToSection);
 });
 
