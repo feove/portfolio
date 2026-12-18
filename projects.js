@@ -116,7 +116,7 @@ const projects = [
     video: "hantype.mp4",
     repo: "Linux-Hantype",
     detail:
-      "I wanted the keyboard to handle the whole interaction. Space accepts the first suggestion, 1–3 choose a candidate, and Enter keeps the original Pinyin. Escape clears the composition. The installer registers the engine with IBus and asks before installing missing packages.",
+      "I released Linux-Hantype publicly so anyone can type Chinese offline with IBus across multiple Linux distributions. I wanted the keyboard to handle the whole interaction. Space accepts the first suggestion, 1–3 choose a candidate, and Enter keeps the original Pinyin. Escape clears the composition. The installer registers the engine with IBus and asks before installing missing packages.",
     thumbnail: "ime.webp",
     translations: {
       fr: {
@@ -133,7 +133,7 @@ const projects = [
           "Conserver les lettres avec Entrée ou annuler la saisie avec Échap.",
         ],
         detail:
-          "Tout se fait au clavier. Espace valide la première proposition, les touches 1 à 3 sélectionnent un candidat et Entrée conserve le pinyin. Échap annule la saisie. L’installateur enregistre le moteur dans IBus et demande l’autorisation avant d’ajouter des dépendances.",
+          "Linux-Hantype est un outil public accessible à tous sur plusieurs distributions Linux avec IBus. Tout se fait au clavier. Espace valide la première proposition, les touches 1 à 3 sélectionnent un candidat et Entrée conserve le pinyin. Échap annule la saisie. L’installateur enregistre le moteur dans IBus et demande l’autorisation avant d’ajouter des dépendances.",
       },
       de: {
         summary: "Mit Pinyin unter Linux offline Chinesisch schreiben.",
@@ -149,7 +149,7 @@ const projects = [
           "Mit Enter den Originaltext behalten oder mit Escape abbrechen.",
         ],
         detail:
-          "Die Leertaste übernimmt den ersten Vorschlag, 1–3 wählen einen Eintrag und Enter behält das Pinyin. Escape verwirft die Eingabe. Der Installer registriert die Engine bei IBus und fragt vor der Installation fehlender Pakete nach.",
+          "Linux-Hantype steht allen zur Verfügung und läuft mit IBus auf mehreren Linux-Distributionen. Die Leertaste übernimmt den ersten Vorschlag, 1–3 wählen einen Eintrag und Enter behält das Pinyin. Escape verwirft die Eingabe. Der Installer registriert die Engine bei IBus und fragt vor der Installation fehlender Pakete nach.",
       },
       zh: {
         summary: "在 Linux 上用拼音离线输入中文。",
@@ -164,7 +164,7 @@ const projects = [
           "按回车保留原始拼音，或按 Esc 取消输入。",
         ],
         detail:
-          "空格键选择首个候选词，数字键 1–3 选择对应候选词，回车保留原始拼音，Esc 取消输入。安装程序会向 IBus 注册引擎，并在安装缺失依赖前征求同意。",
+          "Linux-Hantype 向所有人开放，支持多种使用 IBus 的 Linux 发行版。空格键选择首个候选词，数字键 1–3 选择对应候选词，回车保留原始拼音，Esc 取消输入。安装程序会向 IBus 注册引擎，并在安装缺失依赖前征求同意。",
       },
     },
   },
@@ -365,7 +365,7 @@ const projects = [
     video: "brainix.mp4",
     repo: "Brainix-Runner",
     detail:
-      "Each successful push to the main branch produces playable builds. Players can download a binary directly. For local development I pinned Zig to 0.16.0 and used its build system to bring in raylib, so one command builds and launches the game.",
+      "The game runs on Windows, macOS and multiple Linux distributions. Each successful push to the main branch produces playable builds. Players can download a binary directly. For local development I pinned Zig to 0.16.0 and used its build system to bring in raylib, so one command builds and launches the game.",
     translations: {
       fr: {
         summary: "Un jeu de plateforme et de réflexion en Zig et raylib.",
@@ -381,7 +381,7 @@ const projects = [
           "Compiler pour Windows, Linux et macOS avec GitHub Actions sur main.",
         ],
         detail:
-          "Chaque mise à jour réussie de la branche principale produit des exécutables prêts à jouer. Pour le développement, j’ai fixé la version de Zig à 0.16.0. Son système de compilation intègre raylib et permet de lancer le jeu en une commande.",
+          "Le jeu fonctionne sous Windows, macOS et plusieurs distributions Linux. Chaque mise à jour réussie de la branche principale produit des exécutables prêts à jouer. Pour le développement, j’ai fixé la version de Zig à 0.16.0. Son système de compilation intègre raylib et permet de lancer le jeu en une commande.",
       },
       de: {
         summary: "Ein Rätselplattformspiel mit Zig und raylib.",
@@ -397,7 +397,7 @@ const projects = [
           "Auf main per GitHub Actions für Windows, Linux und macOS bauen.",
         ],
         detail:
-          "Nach jedem erfolgreichen Push auf den Hauptbranch stehen fertige Programme bereit. Für die Entwicklung nutze ich Zig 0.16.0. Das Build-System bindet raylib ein, sodass ein Befehl das Spiel baut und startet.",
+          "Das Spiel läuft auf Windows, macOS und mehreren Linux-Distributionen. Nach jedem erfolgreichen Push auf den Hauptbranch stehen fertige Programme bereit. Für die Entwicklung nutze ich Zig 0.16.0. Das Build-System bindet raylib ein, sodass ein Befehl das Spiel baut und startet.",
       },
       zh: {
         summary: "用 Zig 和 raylib 开发的解谜平台游戏。",
@@ -412,7 +412,7 @@ const projects = [
           "在 main 分支上用 GitHub Actions 构建三个桌面平台的版本。",
         ],
         detail:
-          "主分支每次成功构建后都会生成可直接运行的版本。开发环境固定使用 Zig 0.16.0，通过构建系统引入 raylib，一条命令即可编译并启动游戏。",
+          "游戏可在 Windows、macOS 和多种 Linux 发行版上运行。主分支每次成功构建后都会生成可直接运行的版本。开发环境固定使用 Zig 0.16.0，通过构建系统引入 raylib，一条命令即可编译并启动游戏。",
       },
     },
   },

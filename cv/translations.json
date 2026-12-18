@@ -11,9 +11,9 @@
     ],
     "rows": [
       [
-        "EPITA  |  Diplôme d’ingénieur en informatique",
+        "EPITA  |  Informatique · Grade de master",
         "2023 – 2028",
-        "Grade de master · Science des données, IA et graphes (SCIAg)\nLyon, France"
+        "Science des données, IA et graphes (SCIAg)\nLyon, France"
       ],
       [
         "Dorset College  |  Échange Erasmus",
@@ -23,7 +23,7 @@
       [
         "Nations Unies  |  Stagiaire en génie logiciel",
         "Sept. 2026",
-        "Bangkok, Thaïlande · Migration Java vers Spring Boot assistée par IA. Création d’API REST et d’une interface React pour gérer les langues."
+        "Bangkok, Thaïlande · Travail en équipe exclusivement en anglais. Migration assistée par IA de Java vers Spring Boot et création d’API REST et d’une interface React pour gérer les langues."
       ],
       [
         "Chaussea  |  Stagiaire en développement logiciel",
@@ -40,8 +40,8 @@
     "descriptions": [
       "Étude de la construction d’un arbre syntaxique. Des tests de parcours de listes et de tri en Tiger ont permis de repérer un défaut d’affichage des nombres négatifs.",
       "En développement · Modélisation du réseau routier par un graphe orienté pour comparer feux fixes et adaptatifs à trafic identique, en mesurant les files et les temps d’attente.",
-      "Création d’une méthode de saisie hors ligne sous Linux. Le moteur découpe le pinyin en syllabes et propose jusqu’à trois choix au clavier via IBus à partir de dictionnaires locaux.",
-      "Développement d’un jeu de plateforme avec gestion des sauts, collisions et transitions. Automatisation des compilations Linux, Windows et macOS via GitHub Actions."
+      "Outil public de saisie du chinois, accessible à tous sur plusieurs distributions Linux avec IBus. Il découpe le pinyin en syllabes et propose des caractères et des expressions hors ligne.",
+      "Jeu de plateforme et de réflexion compatible avec Windows, macOS et plusieurs distributions Linux. Gestion des sauts et des collisions, compilation automatisée avec GitHub Actions."
     ],
     "skills": [
       "Programmation",
@@ -70,9 +70,9 @@
     ],
     "rows": [
       [
-        "EPITA  |  Ingenieurstudium der Informatik",
+        "EPITA  |  Informatik auf Masterniveau",
         "2023 – 2028",
-        "Masterniveau · Data Science, KI und Graphen (SCIAg)\nLyon, Frankreich"
+        "Data Science, KI und Graphen (SCIAg)\nLyon, Frankreich"
       ],
       [
         "Dorset College  |  Erasmus-Austausch",
@@ -82,7 +82,7 @@
       [
         "Vereinte Nationen  |  Praktikum in der Softwareentwicklung",
         "Sept. 2026",
-        "Bangkok, Thailand · KI-gestützte Migration von Java auf Spring Boot. REST-APIs und React-Oberfläche zur Sprachverwaltung entwickelt."
+        "Bangkok, Thailand · Teamsprache ausschließlich Englisch. Java-Anwendungen mit KI-Unterstützung auf Spring Boot migriert und REST-APIs sowie eine React-Oberfläche zur Sprachverwaltung entwickelt."
       ],
       [
         "Chaussea  |  Praktikum in der Anwendungsentwicklung",
@@ -99,8 +99,8 @@
     "descriptions": [
       "Den Aufbau abstrakter Syntaxbäume untersucht. Mit Tiger-Programmen für Listen und Sortierverfahren einen Formatierungsfehler bei negativen Zahlen eingegrenzt.",
       "In Entwicklung · Straßennetz als gerichteten Graphen modellieren. Bei gleichem Verkehrsaufkommen sollen Wartezeiten und Staulängen mit festen und adaptiven Ampelphasen verglichen werden.",
-      "Offline-Eingabemethode für Linux entwickelt. Sie zerlegt Pinyin in Silben, durchsucht lokale Wörterbücher und bietet über IBus bis zu drei Vorschläge per Tastatur an.",
-      "Plattformspiel mit Sprungphysik, Kollisionserkennung und Szenenwechseln entwickelt. Builds für Linux, Windows und macOS mit GitHub Actions automatisiert."
+      "Öffentlich verfügbares Eingabewerkzeug für Chinesisch auf mehreren Linux-Distributionen mit IBus. Es zerlegt Pinyin in Silben und schlägt offline Zeichen und Wörter vor.",
+      "Rätselplattformspiel für Windows, macOS und mehrere Linux-Distributionen. Sprungphysik und Kollisionserkennung entwickelt und Builds mit GitHub Actions automatisiert."
     ],
     "skills": [
       "Programmierung",
@@ -129,9 +129,9 @@
     ],
     "rows": [
       [
-        "EPITA  |  计算机科学工程师学位",
+        "EPITA  |  计算机科学硕士阶段学习",
         "2023 – 2028",
-        "硕士层次 · 数据科学、人工智能与图论（SCIAg）\n法国里昂"
+        "数据科学、人工智能与图论（SCIAg）\n法国里昂"
       ],
       [
         "Dorset College  |  Erasmus 交换生",
@@ -141,7 +141,7 @@
       [
         "联合国  |  软件工程实习生",
         "2026 年 9 月",
-        "泰国曼谷 · 使用 AI 工具协助将 Java 应用迁移至 Spring Boot。\n开发 REST API 和 React 管理界面，用于管理多语言设置。"
+        "泰国曼谷 · 团队内部仅使用英语交流。使用 AI 工具协助将 Java 应用迁移至 Spring Boot，开发用于管理语言的 REST API 和 React 界面。"
       ],
       [
         "Chaussea  |  软件开发实习生",
@@ -158,8 +158,8 @@
     "descriptions": [
       "研究语法分析器如何构建抽象语法树。用 Tiger 编写链表遍历和数组排序程序，通过对比数值和输出字符，定位负数格式化错误。",
       "开发中 · 用有向图表示路网，计划在相同的车辆到达条件下，对比固定配时与自适应信号控制的平均等待时间和排队长度。",
-      "开发 Linux 离线中文输入法，将连续拼音切分为音节，查询本地字典和词库，通过 IBus 显示最多三个候选项，支持键盘选词。",
-      "开发解谜平台游戏，实现跳跃、碰撞检测和场景切换。通过 GitHub Actions 自动构建 Linux、Windows 和 macOS 版本。"
+      "面向所有用户公开发布的离线中文输入法，支持多种使用 IBus 的 Linux 发行版。将连续拼音拆分为音节，通过本地词典推荐汉字和词组。",
+      "开发可在 Windows、macOS 和多种 Linux 发行版上运行的解谜平台游戏。实现跳跃物理和碰撞检测，并用 GitHub Actions 自动构建。"
     ],
     "skills": [
       "编程语言",

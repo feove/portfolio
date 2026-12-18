@@ -259,10 +259,10 @@ const messages = {
     zh: "软件工程实习",
   },
   unStory: {
-    en: "I used AI tools to migrate Java applications to Spring Boot. I built API endpoints and an interface for managing languages and default settings.",
-    fr: "J’ai utilisé des outils d’IA pour migrer des applications Java vers Spring Boot. J’ai créé une API et une interface de gestion des langues et de la langue par défaut.",
-    de: "Mit KI-Werkzeugen half ich bei der Migration von Java-Anwendungen zu Spring Boot. Ich entwickelte eine API und eine Oberfläche zur Verwaltung der Sprachen und der Standardsprache.",
-    zh: "我使用 AI 工具协助将 Java 应用迁移到 Spring Boot，并开发了管理语言及默认设置的 API 和界面。",
+    en: "My team communicates exclusively in English. I used AI tools to migrate Java applications to Spring Boot. I built API endpoints and an interface for managing languages and default settings.",
+    fr: "Dans mon équipe, nous communiquons uniquement en anglais. J’ai utilisé des outils d’IA pour migrer des applications Java vers Spring Boot. J’ai créé une API et une interface de gestion des langues et de la langue par défaut.",
+    de: "In meinem Team kommunizieren wir ausschließlich auf Englisch. Mit KI-Werkzeugen half ich bei der Migration von Java-Anwendungen zu Spring Boot. Ich entwickelte eine API und eine Oberfläche zur Verwaltung der Sprachen und der Standardsprache.",
+    zh: "我们团队只用英语交流。我使用 AI 工具协助将 Java 应用迁移到 Spring Boot，并开发了管理语言及默认设置的 API 和界面。",
   },
   dorset: {
     en: "Dorset College · Dublin, Ireland",
@@ -290,10 +290,10 @@ const messages = {
     zh: "EPITA · 法国里昂",
   },
   epitaRole: {
-    en: "Engineering degree in computer science",
-    fr: "Diplôme d’ingénieur en informatique",
-    de: "Ingenieurstudium der Informatik",
-    zh: "计算机工程师学位",
+    en: "Master’s-level studies in computer science",
+    fr: "Informatique · Grade de master",
+    de: "Informatik auf Masterniveau",
+    zh: "计算机科学硕士阶段学习",
   },
   epitaStory: {
     en: "My focus is data science, AI and graphs (SCIAg). My projects include a shell, an HTTP server and a neural network that recognizes letters in word searches.",

@@ -18,15 +18,15 @@ summary = (
     "on a six-month final-year internship. I want to use graph models to solve problems people face every day, like waiting in traffic."
 )
 education = [
-    ("EPITA  |  Engineering degree in Computer Science", "2023 – 2028",
-     "Master’s level · Data Sciences and Artificial Intelligence with Graphs (SCIAg)\nLyon, France"),
+    ("EPITA  |  Master’s-level studies in Computer Science", "2023 – 2028",
+     "Data Science and Artificial Intelligence with Graphs (SCIAg)\nLyon, France"),
     ("Dorset College  |  Erasmus exchange", "2025",
      "Studied operating systems and mobile development in Dublin, Ireland.")
 ]
 experience = [
     ("United Nations  |  Software Engineering Intern", "Sep 2026",
-     "Bangkok, Thailand · Helped migrate Java applications to Spring Boot using AI tools. "
-     "Built REST APIs and a React interface for managing languages."),
+     "Bangkok, Thailand · I work in a team that communicates exclusively in English. "
+     "I used AI tools to help migrate Java apps to Spring Boot and built REST APIs and a React interface for managing languages."),
     ("Chaussea  |  Software Development Intern", "2023",
      "Valleroy, France · Learned the basics of WinDev application development\nwith the IT department.")
 ]
@@ -37,9 +37,9 @@ projects = [
     ("NeuroTraffic", "5 months", "C++, Python",
      "In development · Modeling roads as a directed graph to compare fixed and adaptive traffic lights. I plan to measure queues and delays using the same vehicle arrivals in both simulations."),
     ("Linux-Hantype", "1 month", "Python, IBus",
-     "Built an offline Chinese input method for Linux. It splits continuous Pinyin into syllables, searches local dictionaries and shows up to three suggestions in IBus for selection by keyboard."),
+     "Published a Chinese input tool anyone can use on multiple Linux distributions with IBus. It works offline, splitting Pinyin into syllables and suggesting characters and phrases from local dictionaries."),
     ("Brainix Runner", "7 months", "Zig, raylib",
-     "Built a puzzle platformer with jump physics, platform collisions and scene transitions. Automated builds for Linux, Windows and macOS with GitHub Actions.")
+     "Built a puzzle platformer that runs on Windows, macOS and multiple Linux distributions. Implemented jump physics and collision detection, and automated builds with GitHub Actions.")
 ]
 skills = [
     ("Programming", "C / C++ / C# / Python / Java / Zig / SQL"),
@@ -180,7 +180,7 @@ def section(y, title, rows):
             center_y = (y + 8 + line_y - 2) / 2
             pdf.drawImage(image, left + (44 - logo_width) / 2, center_y - logo_height / 2,
                           logo_width, logo_height, mask="auto")
-        y = line_y - (34 if lang == "zh" else 29)
+        y = line_y - (32 if lang == "zh" else 26)
     return y - 5
 
 name_end = text(left,788,"Léo Sibour",30,"Bold",ink)
@@ -191,9 +191,6 @@ pdf.linkURL("https://www.linkedin.com/in/l%C3%A9o-sibour-a57074278/",
 icon(link_end+11,791,"external")
 portfolio_start = link_end + 25
 portfolio_end = text(portfolio_start,791,portfolio,10.6,"Bold",blue)
-pdf.setStrokeColor(HexColor(blue))
-pdf.setLineWidth(.45)
-pdf.line(portfolio_start,789,portfolio_end,789)
 assert portfolio_end < right-118
 pdf.linkURL("https://feove.github.io/portfolio/",(link_end+8,788,portfolio_end+3,804))
 text(left,764,tag,11,"Bold",blue)
@@ -223,9 +220,16 @@ y = heading(y,"Projects")
 gap = 24
 column = (right-left-gap)/2
 second = left+column+gap
+repositories = {
+    "Linux-Hantype": "https://github.com/feove/Linux-Hantype",
+    "Brainix Runner": "https://github.com/feove/Brainix-Runner",
+}
+
 def project(x, y, item):
     name, date, stack, detail = item
     end = text(x,y,name,11.4,"Bold",ink)
+    if name in repositories:
+        pdf.linkURL(repositories[name], (x-2, y-4, end+2, y+13), thickness=0)
     end = text(end+6,y,"/  "+date,9.4,"Body",grey)
     end = text(end+5,y,"·  "+stack,9.5,"Bold",colors["Projects"])
     assert end <= x+column, (name,end-x,column)

@@ -1933,8 +1933,8 @@ nav .avatar {
   place-items: center;
   width: 56px;
   height: 56px;
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  filter: drop-shadow(1px 0 var(--ink)) drop-shadow(-1px 0 var(--ink))
+    drop-shadow(0 1px var(--ink)) drop-shadow(0 -1px var(--ink));
 }
 .avatar img {
   object-fit: contain;
@@ -2083,14 +2083,14 @@ article .example {
     top: 44px;
     bottom: 52px;
     width: min(100px, calc((100vw - 1130px) / 2));
-    background: url(media/stars.svg?v=15) center / 60px 100% no-repeat;
+    background: url(media/stars.svg?v=16) center / 60px 100% no-repeat;
   }
   #projects:before {
     right: calc(100% + clamp(12px, (100vw - 1310px)/4, 140px));
   }
   #projects:after {
     left: calc(100% + clamp(12px, (100vw - 1310px)/4, 140px));
-    transform: scaleX(-1);
+    background-image: url(media/stars-right.svg?v=16);
   }
   [data-theme="dark"] #projects:before,
   [data-theme="dark"] #projects:after {
