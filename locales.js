@@ -1,4 +1,11 @@
 const messages = {
+  muteMusic: { en: "Pause music", fr: "Couper la musique", de: "Musik pausieren", zh: "暂停音乐" },
+  enableMusic: { en: "Play music", fr: "Écouter la musique", de: "Musik abspielen", zh: "播放音乐" },
+  cvBack: { en: "Back", fr: "Retour", de: "Zurück", zh: "返回" },
+  cvDownload: { en: "Download CV", fr: "Télécharger le CV", de: "Lebenslauf herunterladen", zh: "下载简历" },
+  cvPreparing: { en: "Preparing download…", fr: "Préparation du téléchargement…", de: "Download wird vorbereitet…", zh: "正在准备下载…" },
+  cvDownloadError: { en: "Download failed. Please try again.", fr: "Échec du téléchargement. Réessayez.", de: "Download fehlgeschlagen. Bitte erneut versuchen.", zh: "下载失败，请重试。" },
+  cvTitle: { en: "CV", fr: "CV", de: "Lebenslauf", zh: "简历" },
   me: { en: "Me", fr: "Moi", de: "Ich", zh: "我" },
   backTop: { en: "Back to top", fr: "Retour en haut", de: "Nach oben", zh: "返回顶部" },
   album: {

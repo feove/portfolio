@@ -296,8 +296,14 @@ async function ask(text, hint) {
     const link = document.createElement("a");
     link.href = result.includes("@") ? "mailto:" + result : result;
     link.textContent = result.endsWith(".pdf") ? "CV ↗" : decodeURI(result);
-    link.target = "_blank";
-    link.rel = "noopener";
+    const cv = options.find(([, , file]) => file === result);
+    if (cv) {
+      link.href = "#cv-" + cv[0];
+      link.dataset.cv = cv[0];
+    } else {
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
     response.replaceChildren(link);
   } else {
     response.textContent = result.generated || result;

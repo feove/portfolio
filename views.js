@@ -89,6 +89,7 @@ function projectLinks(project) {
   const repo = project.repo || project.websiteRepo;
   if (repo)
     links.push([project.repo ? "GitHub" : tr("website"), "https://github.com/feove/" + repo, "repository"]);
+  if (project.curseforge) links.push(["CurseForge", project.curseforge, "curseforge"]);
   if (project.trailer) links.push([tr("trailer"), "https://youtu.be/" + project.trailer]);
   if (project.live) links.push([tr("visit"), project.live]);
 

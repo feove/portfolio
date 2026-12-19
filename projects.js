@@ -676,7 +676,7 @@ const projects = [
     start: "2025-02",
     end: "2025-02",
     skills: "Java · Minecraft Forge",
-    summary: "A Minecraft extension with custom resources, crafting recipes and animated entities.",
+    summary: "A Minecraft Forge mod with custom items, recipes and animated entities, available on CurseForge.",
     story:
       "I used Forge to add a bow, armor sets and an animated Ren Archer. Registering an item makes it available to the game, while resource files tell the game how to display it and which ingredients players need to craft it. I grouped the items in their own inventory tab.",
     steps: [
@@ -688,11 +688,12 @@ const projects = [
     ],
     images: ["ren_zombie.png", "tab_equiments.png", "custom_cow.png"],
     repo: "Minecraft-Modding-IborenMod",
+    curseforge: "https://www.curseforge.com/minecraft/mc-mods/iboren-mobs",
     detail:
-      "The mod targets Minecraft 1.16.5 with Forge 36.2.34. I added custom ore, crafting recipes for the Ren and Ibo armor sets, and a dedicated creative inventory group so players can inspect the items before crafting them.",
+      "The mod targets Minecraft 1.16.5 with Forge 36.2.34. I added custom ore, crafting recipes for the Ren and Ibo armor sets, and a dedicated creative inventory group so players can inspect the items before crafting them. I published the mod on CurseForge, where players can download it.",
     translations: {
       fr: {
-        summary: "Un mod Minecraft avec équipements et personnages animés.",
+        summary: "Un mod Minecraft avec équipements et personnages animés, disponible sur CurseForge.",
         story:
           "Avec Forge, j’ai ajouté des armures, un arc et un archer animé. Un onglet rassemble les objets et les recettes définissent leur fabrication.",
         learned:
@@ -705,10 +706,10 @@ const projects = [
           "Assembler le mod et vérifier les objets dans leur onglet créatif.",
         ],
         detail:
-          "Le mod cible Minecraft 1.16.5 avec Forge 36.2.34. J’ai ajouté un minerai, les recettes des armures Ren et Ibo et un groupe dans l’inventaire créatif pour examiner les objets avant de les fabriquer.",
+          "Le mod cible Minecraft 1.16.5 avec Forge 36.2.34. J’ai ajouté un minerai, les recettes des armures Ren et Ibo et un groupe dans l’inventaire créatif pour examiner les objets avant de les fabriquer. Le mod est publié sur CurseForge, où les joueurs peuvent le télécharger.",
       },
       de: {
-        summary: "Eine Minecraft-Erweiterung mit Ausrüstung und Animationen.",
+        summary: "Eine Minecraft-Mod mit Ausrüstung und Animationen, verfügbar auf CurseForge.",
         story:
           "Mit Forge fügte ich Rüstungen, einen Bogen und einen animierten Bogenschützen hinzu. Ein eigener Reiter bündelt die Gegenstände und Rezepte regeln die Herstellung.",
         learned:
@@ -721,10 +722,10 @@ const projects = [
           "Die Mod paketieren und den eigenen Kreativ-Tab prüfen.",
         ],
         detail:
-          "Die Mod läuft mit Minecraft 1.16.5 und Forge 36.2.34. Ich ergänzte ein Erz, Rezepte für Ren- und Ibo-Rüstungen und eine Gruppe im Kreativinventar, in der sich die Gegenstände vorab ansehen lassen.",
+          "Die Mod läuft mit Minecraft 1.16.5 und Forge 36.2.34. Ich ergänzte ein Erz, Rezepte für Ren- und Ibo-Rüstungen und eine Gruppe im Kreativinventar, in der sich die Gegenstände vorab ansehen lassen. Die Mod ist auf CurseForge veröffentlicht und steht dort zum Download bereit.",
       },
       zh: {
-        summary: "加入装备和动画角色的 Minecraft 模组。",
+        summary: "加入装备和动画角色的 Minecraft 模组，已发布至 CurseForge。",
         story:
           "我用 Forge 加入盔甲、弓和带动画的弓箭手。物品集中在单独的标签页中，合成配方决定制作方式。",
         learned: "我学会了从 Java 注册逻辑一路排查到贴图与合成配方。",
@@ -736,7 +737,7 @@ const projects = [
           "打包模组，在创造模式的专属标签页核对物品。",
         ],
         detail:
-          "模组面向 Minecraft 1.16.5 和 Forge 36.2.34。我加入了自定义矿石、Ren 和 Ibo 盔甲配方，以及用于预览物品的创造模式分组。",
+          "模组面向 Minecraft 1.16.5 和 Forge 36.2.34。我加入了自定义矿石、Ren 和 Ibo 盔甲配方，以及用于预览物品的创造模式分组。 模组已发布至 CurseForge，玩家可在该平台下载。",
       },
     },
   },

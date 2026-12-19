@@ -1,6 +1,6 @@
 # Léo Sibour — Portfolio
 
-**[View my portfolio](https://portfolio.leo-sibour.workers.dev/)** · [Download my CV](https://feove.github.io/portfolio/Leo-Sibour-CV.pdf)
+**[View my portfolio](https://feove.github.io/portfolio/)** · [Download my CV](https://feove.github.io/portfolio/Leo-Sibour-CV.pdf)
 
 I’m a software engineering student at EPITA Lyon. I build Linux tools, backend services and games, and I study AI and graph algorithms.
 
@@ -19,3 +19,7 @@ Choose **Load local AI** to try additional languages and open questions. The fir
 Use GitHub Pages or a local server such as `python3 -m http.server 8000` for the model. Quick replies remain available if the download fails or the device runs out of memory.
 
 Edit profile responses in `chat.js`, Spanish replies and language detection in `assistant.js`, timeline text in `locales.js` and project descriptions in `projects.js`.
+
+The CV viewer uses local page previews and clickable PDF annotations. Regenerate them after editing the PDFs with `python cv/render_previews.py` (PyMuPDF and Pillow). The original PDFs remain downloadable.
+
+The background music is an original instrumental loop; music and interface sounds can be switched independently. To regenerate the track, run `python tools/compose_music.py` (NumPy and FFmpeg).

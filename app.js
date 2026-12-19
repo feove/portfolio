@@ -198,7 +198,7 @@ function scrollToSection(event) {
   scrollFrame = requestAnimationFrame(tick);
 }
 
-document.querySelectorAll('nav a[href^="#"], .chat-link, .back-top').forEach((link) => {
+document.querySelectorAll('nav a[href^="#"]:not([data-cv]), .chat-link, .back-top').forEach((link) => {
   link.addEventListener("click", scrollToSection);
 });
 

@@ -69,7 +69,7 @@ const spanishProjects = {
   "HTTPD": "Construí un servidor HTTP en C que procesa peticiones GET y HEAD a través de conexiones TCP.",
   "Ping": "Trabajé en una API con Java, Quarkus y PostgreSQL para gestionar usuarios, permisos y archivos.",
   "Iboren Website": "Creé la web bilingüe de Treashunt con el tráiler, la descarga y la presentación del equipo.",
-  "Iboren Mod": "Añadí objetos, armaduras y recetas a Minecraft con Java y Forge.",
+  "Iboren Mod": "Añadí objetos, armaduras y recetas a Minecraft con Java y Forge. El mod está disponible en CurseForge.",
   "Binary Puzzle Solver": "Programé en Python un solucionador de puzles binarios que aplica reglas por filas y columnas.",
   "Java Terminal Games": "Implementé el tres en raya y piedra, papel o tijera en Java para la terminal."
 };

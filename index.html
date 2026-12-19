@@ -8,18 +8,20 @@
       name="description"
       content="Software projects, work experience and education of Léo Sibour, a French computer science student at EPITA."
     />
-    <link rel="stylesheet" href="style.css?v=22" />
-    <script defer src="projects.js?v=22"></script>
-    <script defer src="locales.js?v=22"></script>
-    <script defer src="preferences.js?v=22"></script>
-    <script defer src="views.js?v=22"></script>
-    <script defer src="history.js?v=22"></script>
-    <script defer src="calendar.js?v=22"></script>
-    <script defer src="controls.js?v=22"></script>
-    <script defer src="assistant.js?v=22"></script>
-    <script defer src="chat.js?v=22"></script>
-    <script defer src="sounds.js?v=22"></script>
-    <script defer src="app.js?v=22"></script>
+    <link rel="stylesheet" href="style.css?v=24" />
+    <script defer src="projects.js?v=24"></script>
+    <script defer src="locales.js?v=24"></script>
+    <script defer src="preferences.js?v=24"></script>
+    <script defer src="views.js?v=24"></script>
+    <script defer src="history.js?v=24"></script>
+    <script defer src="calendar.js?v=24"></script>
+    <script defer src="controls.js?v=24"></script>
+    <script defer src="assistant.js?v=24"></script>
+    <script defer src="chat.js?v=24"></script>
+    <script defer src="sounds.js?v=24"></script>
+    <script defer src="cv-previews.js?v=24"></script>
+    <script defer src="app.js?v=24"></script>
+    <script defer src="cv-viewer.js?v=24"></script>
   </head>
   <body>
     <header id="top" tabindex="-1">
@@ -111,7 +113,8 @@
           <div class="choices"></div>
         </div>
         <div class="nav-controls">
-          <button id="sound" type="button" aria-pressed="true"></button>
+          <button id="music" class="audio-button" data-audio="music" type="button" aria-pressed="true"></button>
+          <button id="sound" class="audio-button" data-audio="sound" type="button" aria-pressed="true"></button>
           <button id="theme" type="button"></button>
         </div>
       </nav>
@@ -360,6 +363,31 @@
         <path fill="currentColor" stroke="none" d="M3 1h16v2H3zM9 5h4v2h2v2h2v2h2v3h-4v-2h-2v9H9v-9H7v2H3v-3h2V9h2V7h2z"/>
       </svg>
     </a>
+    <section id="cv-screen" aria-labelledby="cv-heading" hidden>
+      <div class="cv-toolbar">
+        <div class="cv-toolbar-inner">
+          <button id="cv-back" class="pixel" type="button" data-sound="back">
+            <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" stroke="currentColor" fill="none"/></svg>
+            <span></span>
+          </button>
+          <h1 id="cv-heading">CV</h1>
+          <div class="cv-actions">
+            <button class="audio-button pixel" data-audio="music" type="button"></button>
+            <button class="audio-button pixel" data-audio="sound" type="button"></button>
+            <button id="cv-download" class="pixel" type="button">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke="currentColor" fill="none"/></svg>
+              <span></span>
+            </button>
+          </div>
+        </div>
+        <p id="cv-download-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="cv-pages"></div>
+    </section>
+    <audio id="menu-music" preload="none" loop>
+      <source src="media/menu-music.ogg" type="audio/ogg" />
+      <source src="media/menu-music.mp3" type="audio/mpeg" />
+    </audio>
     <dialog aria-labelledby="title">
       <form method="dialog"><button aria-label="Close project">×</button></form>
       <article></article>

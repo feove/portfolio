@@ -30,9 +30,8 @@ for (const chooser of choosers) {
     option.lang = key;
     option.textContent = label;
     if (isCv) {
-      option.target = "_blank";
-      option.rel = "noopener";
-      option.href = file + "?v=19";
+      option.href = "#cv-" + key;
+      option.dataset.cv = key;
       option.hreflang = key;
       option.onclick = () => showMenu(null);
     } else {
