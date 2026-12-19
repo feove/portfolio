@@ -1,6 +1,6 @@
 # Léo Sibour — Portfolio
 
-**[View my portfolio](https://feove.github.io/portfolio/)** · [Download my CV](https://feove.github.io/portfolio/Leo-Sibour-CV.pdf)
+**[View my portfolio](https://portfolio.leo-sibour.workers.dev/)** · [Download my CV](https://feove.github.io/portfolio/Leo-Sibour-CV.pdf)
 
 I’m a software engineering student at EPITA Lyon. I build Linux tools, backend services and games, and I study AI and graph algorithms.
 
