@@ -3,10 +3,13 @@ const messages = {
   backTop: { en: "Back to top", fr: "Retour en haut", de: "Nach oben", zh: "返回顶部" },
   album: {
     en: "Treashunt · Interview at EPITA Strasbourg - 2024",
-    fr: "Treashunt · Extrait d’entretien en français - 2024",
-    de: "Treashunt · Interviewausschnitt auf Französisch - 2024",
-    zh: "Treashunt · 法语采访片段 - 2024",
+    fr: "Treashunt · Entretien à EPITA Strasbourg - 2024",
+    de: "Treashunt · Interview an der EPITA Straßburg - 2024",
+    zh: "Treashunt · EPITA 斯特拉斯堡采访 - 2024",
   },
+  viewProject: { en: "View project", fr: "Voir le projet", de: "Projekt ansehen", zh: "查看项目" },
+  muteSound: { en: "Mute click sounds", fr: "Couper les sons", de: "Klicktöne stumm", zh: "关闭点击音效" },
+  enableSound: { en: "Enable click sounds", fr: "Activer les sons", de: "Klicktöne einschalten", zh: "开启点击音效" },
   closeImage: {
     en: "Close image",
     fr: "Fermer l’image",

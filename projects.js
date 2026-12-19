@@ -354,18 +354,34 @@ const projects = [
     story:
       "I built a platformer in Zig with raylib. Jump timing and collision checks determine whether the player lands on a platform or falls past it. I added sound cues and scene transitions, then used GitHub Actions to build for Windows, Linux and macOS.",
     steps: [
+      "Design the title screen, level-selection interface and keyboard-labeled in-game toolbar.",
       "Sketch the gaps and landing zones before placing platforms in a level.",
       "Use Zig’s build system to fetch raylib and launch the game locally.",
       "Update the runner’s position each frame and check where a jump crosses a platform.",
       "Play through the route to tune jump timing, sound cues and scene changes.",
       "Build Windows, Linux and macOS releases through GitHub Actions on main.",
     ],
-    images: ["brainix.png", "brainix-plan.webp", "setup.webp"],
-    captions: ["Brainix Runner gameplay", "Early puzzle design, scene sketches and gameplay flow"],
+    images: [
+      "brainix-menu.webp",
+      "brainix-levels.webp",
+      "brainix-play.webp",
+      "brainix-plan.webp",
+      "brainix.png",
+      "setup.webp",
+    ],
+    captions: [
+      "Brainix Runner title screen",
+      "Level selection and progress indicators",
+      "Gameplay with obstacles and a four-slot keyboard-controlled toolbar",
+      "Early puzzle design and scene sketches",
+      "Brainix Runner gameplay",
+      "Development setup",
+    ],
+    videoPoster: "brainix-menu.webp",
     video: "brainix.mp4",
     repo: "Brainix-Runner",
     detail:
-      "The game runs on Windows, macOS and multiple Linux distributions. Each successful push to the main branch produces playable builds. Players can download a binary directly. For local development I pinned Zig to 0.16.0 and used its build system to bring in raylib, so one command builds and launches the game.",
+      "The game runs on Windows, macOS and multiple Linux distributions. Each successful push to the main branch produces playable builds. Players can download a binary directly. For local development I pinned Zig to 0.16.0 and used its build system to bring in raylib, so one command builds and launches the game. The interface connects a pixel-art title screen, a level selector with progress indicators and an in-game toolbar with four keyboard-assigned slots. These screens give the player a clear path from choosing a level to solving its obstacles.",
     translations: {
       fr: {
         summary: "Un jeu de plateforme et de réflexion en Zig et raylib.",
@@ -374,6 +390,7 @@ const projects = [
         learned:
           "J’ai appris à régler les sauts dans les niveaux réels, où quelques pixels changent la sensation à l’atterrissage.",
         steps: [
+          "Concevoir l’écran titre, la sélection des niveaux et la barre d’outils avec ses raccourcis clavier.",
           "Dessiner les sauts et les zones de réception avant de placer les plateformes.",
           "Récupérer raylib et lancer le jeu avec le système de compilation de Zig.",
           "Actualiser la position à chaque image et détecter le contact avec une plateforme.",
@@ -381,7 +398,7 @@ const projects = [
           "Compiler pour Windows, Linux et macOS avec GitHub Actions sur main.",
         ],
         detail:
-          "Le jeu fonctionne sous Windows, macOS et plusieurs distributions Linux. Chaque mise à jour réussie de la branche principale produit des exécutables prêts à jouer. Pour le développement, j’ai fixé la version de Zig à 0.16.0. Son système de compilation intègre raylib et permet de lancer le jeu en une commande.",
+          "Le jeu fonctionne sous Windows, macOS et plusieurs distributions Linux. Chaque mise à jour réussie de la branche principale produit des exécutables prêts à jouer. Pour le développement, j’ai fixé la version de Zig à 0.16.0. Son système de compilation intègre raylib et permet de lancer le jeu en une commande. L’interface relie un écran titre en pixel art, un sélecteur de niveaux avec des indicateurs de progression et une barre de quatre emplacements associés à des touches. Le joueur passe ainsi du choix d’un niveau à ses obstacles.",
       },
       de: {
         summary: "Ein Rätselplattformspiel mit Zig und raylib.",
@@ -390,6 +407,7 @@ const projects = [
         learned:
           "Ich lernte, Sprünge im fertigen Level abzustimmen. Schon wenige Pixel beeinflussen die Landung.",
         steps: [
+          "Titelbildschirm, Levelauswahl und die Werkzeugleiste mit Tastenzuordnung gestalten.",
           "Abstände und Landeflächen vor dem Platzieren der Plattformen skizzieren.",
           "Über das Zig-Buildsystem raylib laden und das Spiel starten.",
           "Pro Bild die Position aktualisieren und Landungen erkennen.",
@@ -397,7 +415,7 @@ const projects = [
           "Auf main per GitHub Actions für Windows, Linux und macOS bauen.",
         ],
         detail:
-          "Das Spiel läuft auf Windows, macOS und mehreren Linux-Distributionen. Nach jedem erfolgreichen Push auf den Hauptbranch stehen fertige Programme bereit. Für die Entwicklung nutze ich Zig 0.16.0. Das Build-System bindet raylib ein, sodass ein Befehl das Spiel baut und startet.",
+          "Das Spiel läuft auf Windows, macOS und mehreren Linux-Distributionen. Nach jedem erfolgreichen Push auf den Hauptbranch stehen fertige Programme bereit. Für die Entwicklung nutze ich Zig 0.16.0. Das Build-System bindet raylib ein, sodass ein Befehl das Spiel baut und startet. Die Oberfläche verbindet einen Pixel-Art-Titelbildschirm, eine Levelauswahl mit Fortschrittsanzeigen und eine Leiste mit vier Tastenplätzen im Spiel. So gelangt der Spieler von der Levelauswahl zu den Hindernissen.",
       },
       zh: {
         summary: "用 Zig 和 raylib 开发的解谜平台游戏。",
@@ -405,6 +423,7 @@ const projects = [
           "我实现了跳跃、碰撞、音效和场景切换，并通过 GitHub Actions 自动构建 Windows、Linux 和 macOS 版本。",
         learned: "我学会了在实际关卡中调整跳跃手感。落地判定相差几个像素就会影响体验。",
         steps: [
+          "设计标题画面、关卡选择界面及带键盘快捷键的游戏内工具栏。",
           "放置平台前先画出间距和落点。",
           "用 Zig 构建系统获取 raylib 并在本地运行。",
           "逐帧更新位置，判断角色是否落在平台上。",
@@ -412,7 +431,7 @@ const projects = [
           "在 main 分支上用 GitHub Actions 构建三个桌面平台的版本。",
         ],
         detail:
-          "游戏可在 Windows、macOS 和多种 Linux 发行版上运行。主分支每次成功构建后都会生成可直接运行的版本。开发环境固定使用 Zig 0.16.0，通过构建系统引入 raylib，一条命令即可编译并启动游戏。",
+          "游戏可在 Windows、macOS 和多种 Linux 发行版上运行。主分支每次成功构建后都会生成可直接运行的版本。开发环境固定使用 Zig 0.16.0，通过构建系统引入 raylib，一条命令即可编译并启动游戏。 界面由像素风标题画面、带进度标记的关卡选择界面和四个对应键盘按键的游戏内工具栏组成，让玩家从选择关卡顺畅进入障碍挑战。",
       },
     },
   },

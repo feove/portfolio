@@ -54,6 +54,7 @@ function translatePage() {
   updateMenus();
   updateFold();
   setupChat();
+  updateSoundButton();
   const topLink = get(".back-top");
   topLink.title = tr("backTop");
   topLink.setAttribute("aria-label", topLink.title);
@@ -76,6 +77,7 @@ function translatePage() {
     "#experience h2": "timeline",
     "#me h2": "me",
     "#interview-caption": "album",
+    "#interview-project span": "viewProject",
     ".eyebrow": "subtitle",
     ".intro p": "intro",
     ".intro p+p": "location",

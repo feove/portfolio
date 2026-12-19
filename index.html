@@ -3,22 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Léo Sibour — Software engineering portfolio</title>
+    <title>Leo Sibour</title>
     <meta
       name="description"
       content="Software projects, work experience and education of Léo Sibour, a French computer science student at EPITA."
     />
-    <link rel="stylesheet" href="style.css?v=21" />
-    <script defer src="projects.js?v=21"></script>
-    <script defer src="locales.js?v=21"></script>
-    <script defer src="preferences.js?v=21"></script>
-    <script defer src="views.js?v=21"></script>
-    <script defer src="history.js?v=21"></script>
-    <script defer src="calendar.js?v=21"></script>
-    <script defer src="controls.js?v=21"></script>
-    <script defer src="assistant.js?v=21"></script>
-    <script defer src="chat.js?v=21"></script>
-    <script defer src="app.js?v=21"></script>
+    <link rel="stylesheet" href="style.css?v=22" />
+    <script defer src="projects.js?v=22"></script>
+    <script defer src="locales.js?v=22"></script>
+    <script defer src="preferences.js?v=22"></script>
+    <script defer src="views.js?v=22"></script>
+    <script defer src="history.js?v=22"></script>
+    <script defer src="calendar.js?v=22"></script>
+    <script defer src="controls.js?v=22"></script>
+    <script defer src="assistant.js?v=22"></script>
+    <script defer src="chat.js?v=22"></script>
+    <script defer src="sounds.js?v=22"></script>
+    <script defer src="app.js?v=22"></script>
   </head>
   <body>
     <header id="top" tabindex="-1">
@@ -109,7 +110,10 @@
           </button>
           <div class="choices"></div>
         </div>
-        <button id="theme" type="button"></button>
+        <div class="nav-controls">
+          <button id="sound" type="button" aria-pressed="true"></button>
+          <button id="theme" type="button"></button>
+        </div>
       </nav>
     </header>
     <main class="wrap">
@@ -256,7 +260,13 @@
           </video>
           <figcaption>
             <span id="interview-caption"></span>
-            <time datetime="PT58.6S">00:59</time>
+            <div class="interview-actions">
+              <button class="pixel" id="interview-project" type="button">
+                <span></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor"/></svg>
+              </button>
+              <time datetime="PT58.6S">00:59</time>
+            </div>
           </figcaption>
         </figure>
       </section>

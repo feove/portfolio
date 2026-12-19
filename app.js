@@ -45,10 +45,10 @@ function projectCard(item) {
 
 const preferred = [
   "Brainix Runner",
-  "Sendix",
+  "Treashunt",
   "Zig Sudoku",
   "Ping",
-  "Treashunt",
+  "Sendix",
   "Iboren Mod",
   "Linux-Hantype",
   "Iboren Website",
@@ -214,3 +214,8 @@ function updateBackTop() {
 
 window.addEventListener("scroll", updateBackTop, { passive: true });
 updateBackTop();
+
+get("#interview-project").onclick = () => {
+  get("#me video").pause();
+  openPost(localProject(projects.find(project => project.title === "Treashunt")));
+};

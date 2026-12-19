@@ -106,7 +106,9 @@ function projectGallery(project) {
       `<button class="preview" type="button"><img src="media/${image}" alt="${project.captions?.[index] || project.title + " screenshot " + (index + 1)}"></button>`,
   );
   if (project.video) {
-    gallery[0] = `<video controls playsinline preload="metadata" poster="media/${project.images[0]}"><source src="media/${project.video}" type="video/mp4"><source src="media/${project.video.replace(".mp4", ".webm")}" type="video/webm"></video>`;
+    const video = `<video controls playsinline preload="metadata" poster="media/${project.videoPoster || project.images[0]}"><source src="media/${project.video}" type="video/mp4"><source src="media/${project.video.replace(".mp4", ".webm")}" type="video/webm"></video>`;
+    if (project.videoPoster) gallery.unshift(video);
+    else gallery[0] = video;
   }
 
   const lead = project.video || gallery.length % 2 ? gallery.shift() : "";

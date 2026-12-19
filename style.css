@@ -362,7 +362,7 @@ nav button.email {
 }
 nav > :is(a, .email),
 nav .trigger,
-#theme {
+:is(#theme, #sound) {
   height: 40px;
   white-space: nowrap;
   border-radius: 8px;
@@ -407,7 +407,7 @@ nav .locale {
   margin-left: auto;
 }
 nav .locale .trigger,
-#theme {
+:is(#theme, #sound) {
   background: var(--soft);
   border: 1px solid var(--line);
   color: var(--ink);
@@ -497,7 +497,7 @@ nav button:hover {
   nav .locale {
     grid-area: 1/7;
   }
-  nav #theme {
+  nav .nav-controls {
     grid-area: 1/8;
     justify-self: end;
   }
@@ -522,7 +522,7 @@ nav button:hover {
   nav .locale {
     order: -3;
   }
-  nav #theme {
+  nav .nav-controls {
     order: -2;
   }
   nav .email {
@@ -546,7 +546,7 @@ nav button:hover {
   }
   nav > :is(a, .email),
   nav .trigger,
-  #theme {
+  :is(#theme, #sound) {
     font-size: 12px;
     padding: 0 7px;
     gap: 4px;
@@ -1984,7 +1984,7 @@ nav .avatar {
 :is(
   nav > :is(a, .email),
   nav .trigger,
-  #theme,
+  :is(#theme, #sound),
   #categories button,
   article .actions a,
   footer .email,
@@ -2005,7 +2005,7 @@ footer .email {
 :is(
     nav > :is(a, .email),
     nav .trigger,
-    #theme,
+    :is(#theme, #sound),
     #categories button,
     article .actions a,
     footer .email,
@@ -2122,7 +2122,7 @@ article .example {
 @media (max-width: 535px) {
   nav > :is(a, .email),
   nav .trigger,
-  #theme {
+  :is(#theme, #sound) {
     padding-inline: 5px;
     font-family: DM, sans-serif;
   }
@@ -2175,7 +2175,7 @@ article .example {
   }
   nav > :is(a, .email),
   nav .trigger,
-  #theme {
+  :is(#theme, #sound) {
     font-size: 13px;
     padding-inline: 8px;
   }
@@ -2381,13 +2381,13 @@ nav > a[href="#me"] {
     display: none;
   }
 
-  nav > :is(a, .email), nav .trigger, #theme {
+  nav > :is(a, .email), nav .trigger, :is(#theme, #sound) {
     padding-inline: 4px;
   }
 }
 
 @media (max-width: 365px) {
-  nav > :is(a, .email), nav .trigger, #theme {
+  nav > :is(a, .email), nav .trigger, :is(#theme, #sound) {
     font-size: 11px;
     padding-inline: 3px;
   }
@@ -2693,4 +2693,54 @@ main [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .back-top { transition: none; }
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+#sound {
+  width: 34px;
+  padding-inline: 5px;
+}
+
+#sound svg {
+  width: 17px;
+  height: 17px;
+}
+
+#sound[aria-pressed="false"] {
+  opacity: .75;
+}
+
+.interview-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+#interview-project {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .album figcaption {
+    flex-wrap: wrap;
+  }
+
+  .interview-actions {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 535px) {
+  .nav-controls { gap: 5px; }
+  #sound { width: 29px; }
+  #sound svg { width: 15px; height: 15px; }
 }
