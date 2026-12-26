@@ -8,20 +8,22 @@
       name="description"
       content="Software projects, work experience and education of Léo Sibour, a French computer science student at EPITA."
     />
-    <link rel="stylesheet" href="style.css?v=24" />
-    <script defer src="projects.js?v=24"></script>
-    <script defer src="locales.js?v=24"></script>
-    <script defer src="preferences.js?v=24"></script>
-    <script defer src="views.js?v=24"></script>
-    <script defer src="history.js?v=24"></script>
-    <script defer src="calendar.js?v=24"></script>
-    <script defer src="controls.js?v=24"></script>
-    <script defer src="assistant.js?v=24"></script>
-    <script defer src="chat.js?v=24"></script>
-    <script defer src="sounds.js?v=24"></script>
-    <script defer src="cv-previews.js?v=24"></script>
-    <script defer src="app.js?v=24"></script>
-    <script defer src="cv-viewer.js?v=24"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="media/favicon.png?v=28" />
+    <link rel="icon" type="image/png" sizes="64x64" href="media/favicon-64.png?v=28" />
+    <link rel="stylesheet" href="style.css?v=28" />
+    <script defer src="projects.js?v=28"></script>
+    <script defer src="locales.js?v=28"></script>
+    <script defer src="preferences.js?v=28"></script>
+    <script defer src="views.js?v=28"></script>
+    <script defer src="history.js?v=28"></script>
+    <script defer src="calendar.js?v=28"></script>
+    <script defer src="controls.js?v=28"></script>
+    <script defer src="assistant.js?v=28"></script>
+    <script defer src="chat.js?v=28"></script>
+    <script defer src="sounds.js?v=28"></script>
+    <script defer src="cv-previews.js?v=28"></script>
+    <script defer src="app.js?v=28"></script>
+    <script defer src="cv-viewer.js?v=28"></script>
   </head>
   <body>
     <header id="top" tabindex="-1">
@@ -48,18 +50,6 @@
           <span>leo.sibour@outlook.com</span>
           <span class="copy-status" role="status"></span>
         </button>
-        <a href="#projects">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" />
-          </svg>
-          <span></span>
-        </a>
-        <a href="#experience">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 7h18v14H3z M8 7V4h8v3 M3 12q9 4 18 0 M12 13v3" />
-          </svg>
-          <span></span>
-        </a>
         <a href="#me">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8 3h8v8H8zM4 21v-5h3v-2h10v2h3v5z" />
@@ -302,6 +292,17 @@
           </form>
         </div>
       </section>
+      <section id="hobbies" tabindex="-1" aria-labelledby="hobbies-title">
+        <h2 id="hobbies-title">Hobbies</h2>
+        <ul class="hobby-grid">
+          <li><span class="hobby-art guitar" aria-hidden="true"></span><span class="hobby-name" data-hobby="guitar">Guitar</span><span class="hobby-duration" data-years="11">11 years</span></li>
+          <li><span class="hobby-art programming" aria-hidden="true"></span><span class="hobby-name" data-hobby="programming">Programming</span><span class="hobby-duration" data-years="6">6 years</span></li>
+          <li><span class="hobby-art badminton" aria-hidden="true"></span><span class="hobby-name" data-hobby="badminton">Badminton</span><span class="hobby-duration" data-years="6">6 years</span></li>
+          <li><span class="hobby-art editing" aria-hidden="true"></span><span class="hobby-name" data-hobby="editing">Video editing</span><span class="hobby-duration" data-years="5">5 years</span></li>
+          <li><span class="hobby-art puzzle" aria-hidden="true"></span><span class="hobby-name" data-hobby="puzzle">Puzzle games</span><span class="hobby-duration" data-years="3">3 years</span></li>
+          <li><span class="hobby-art detector" aria-hidden="true"></span><span class="hobby-name" data-hobby="detector">Metal detecting</span><span class="hobby-duration" data-years="6">6 years</span></li>
+        </ul>
+      </section>
     </main>
     <footer>
       <div class="wrap">
@@ -310,7 +311,6 @@
           <cite>Eames · Inception (2010)</cite>
         </div>
         <div class="contacts">
-          <b></b>
           <a class="email" href="mailto:leo.sibour@outlook.com">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="5" width="20" height="14" rx="2" />

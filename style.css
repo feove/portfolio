@@ -782,9 +782,9 @@ time {
 }
 
 .heading {
-  gap: 14px;
+  gap: 18px;
   align-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 30px;
 }
 
 .heading h2 {
@@ -2618,13 +2618,12 @@ main [hidden] { display: none !important; }
   gap: 12px;
 }
 .toggle { flex: none; }
-.profile-heading {margin-bottom: 10px;}
+.profile-heading {margin-bottom: 16px;}
 .profile-heading h1 {margin: 0;}
-.fold-title {margin-bottom: 28px;}
-.fold-title h2 {flex: 1; margin: 0;}
+.fold-title {gap: 18px; margin-bottom: 36px;}
+.fold-title h2 {flex: 1; min-width: 0; margin: 0;}
 .activity-head a {margin-right: auto;}
-.chat-intro .toggle {float: left; margin: 0 12px 8px 0;}
-.chat-intro p {clear: both;}
+
 #about.collapsed, #chat.collapsed {display: block;}
 #about.collapsed {padding: 28px 0;}
 #about.collapsed .identity h1 {font-size: 28px;}
@@ -2659,7 +2658,8 @@ main [hidden] { display: none !important; }
   .typing i {animation:none;}
 }
 @media (max-width: 540px) {
-  .profile-heading, .fold-title, .activity-head {gap:8px;}
+  .profile-heading, .activity-head {gap:8px;}
+  .fold-title, .heading {gap:12px;}
   .profile-heading h1 {font-size:clamp(23px,7.3vw,34px);}
   .activity-head a {font-size:14px;}
   .ai-controls {padding-inline:12px;}
@@ -2896,4 +2896,342 @@ body.cv-open > :is(header, main, footer, .back-top) {
 #cv-download:disabled {
   cursor: wait;
   opacity: .65;
+}
+
+main :is(#experience, #projects, #me, #chat, #hobbies) h2 {
+  display: block;
+  font: normal clamp(21px, 2.4vw, 30px)/1.35 Pixel, DM, sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 2px 2px var(--shade);
+  color: var(--ink);
+}
+
+main #experience h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 41px;
+}
+
+#experience h2:before {
+  content: "";
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  background: url("media/case.svg") center / contain no-repeat;
+}
+
+#chat .chat-intro h2 {
+  margin: 0;
+}
+
+#chat .fold-title {
+  margin-bottom: 26px;
+}
+
+#chat.collapsed .fold-title {
+  margin-bottom: 0;
+}
+
+html[lang="zh"] main :is(#experience, #projects, #me, #chat, #hobbies) h2 {
+  font-family: Pixel, DM, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(23px, 2.8vw, 32px);
+}
+
+nav.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 0;
+  width: min(1480px, 94%);
+}
+
+nav .brand {
+  margin-right: auto;
+  order: 0;
+}
+
+nav .institutions {
+  left: 0;
+}
+
+nav .locale, nav .nav-controls, nav .email {
+  order: 0;
+}
+
+nav .email {
+  flex: 0 1 auto;
+  margin-inline: auto;
+}
+
+nav .nav-controls {
+  margin-left: 4px;
+}
+
+@media (max-width: 1120px) {
+  nav.wrap { gap: 8px; justify-content: flex-end; }
+  nav .brand { flex: 1 1 auto; }
+  nav .email { margin-inline: auto; }
+}
+
+@media (max-width: 780px) {
+  nav.wrap { justify-content: center; }
+  nav .brand { order: -3; flex: 1 1 auto; }
+  nav .locale { order: -2; }
+  nav .nav-controls { order: -1; margin-left: 0; }
+  nav .email { flex: 0 0 100%; margin: 4px 0; }
+}
+
+@media (max-width: 420px) {
+  nav.wrap { width: 92%; gap: 6px; }
+  nav .brand { flex: 1 1 100%; justify-content: center; margin: 0; }
+}
+
+.post {
+  position: relative;
+}
+
+.bordered-langs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex: none;
+}
+
+.bordered-langs img {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  background: #fcfcfa;
+  border: 1px solid #202528;
+  box-shadow: 2px 2px #202528b5;
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .bordered-langs img { width: 28px; height: 28px; padding: 4px; }
+}
+
+.chat-top strong {
+  align-self: center;
+  margin: 0;
+  line-height: 1.2;
+}
+
+#hobbies {
+  padding-block: 46px 52px;
+}
+
+#hobbies.collapsed {
+  padding-block: 32px;
+}
+
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hobby-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 122px;
+  padding: 13px 7px 15px;
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  box-shadow: 3px 3px var(--shade);
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background .18s, border-color .18s;
+}
+
+.hobby-grid li:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.hobby-art {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background-repeat: no-repeat;
+  background-size: 288px 48px;
+  image-rendering: pixelated;
+  animation: hobby-cycle 2s steps(6) infinite;
+}
+
+.hobby-art.guitar { background-image: url("media/hobbies/guitar.png"); animation-duration: 2.7s; }
+.hobby-art.programming { background-image: url("media/hobbies/programming.png"); animation-duration: 1.8s; }
+.hobby-art.badminton { background-image: url("media/hobbies/badminton.png"); }
+.hobby-art.editing { background-image: url("media/hobbies/editing.png"); animation-duration: 2.4s; }
+.hobby-art.puzzle { background-image: url("media/hobbies/puzzle.png"); animation-duration: 2.6s; }
+.hobby-art.detector { background-image: url("media/hobbies/detector.png"); animation-duration: 2.2s; }
+
+.hobby-name {
+  margin-top: 3px;
+}
+
+.hobby-duration {
+  color: var(--accent);
+  font: 12px/1.3 Jet, monospace;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  padding: 3px 8px;
+}
+
+@keyframes hobby-cycle {
+  from { background-position: 0 0; }
+  to { background-position: -288px 0; }
+}
+
+main #hobbies h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+#hobbies-title::after {
+  content: "";
+  flex: none;
+  display: block;
+  width: 66px;
+  height: 30px;
+  transform: translateY(-1px);
+  background: url("media/hobbies/glasses.png") 0 0 / 528px 30px no-repeat;
+  image-rendering: pixelated;
+  animation: glasses-shine 6.8s steps(8) infinite;
+}
+
+@keyframes glasses-shine {
+  from { background-position: 0 0; }
+  to { background-position: -528px 0; }
+}
+
+[data-theme="dark"] .hobby-art,
+[data-theme="dark"] #hobbies-title::after {
+  filter: drop-shadow(1px 1px #78858e80);
+}
+
+@media (max-width: 810px) {
+  .hobby-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 440px) {
+  .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hobby-grid li { min-height: 122px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-art, #hobbies-title::after { animation: none; }
+}
+
+footer .wrap {
+  width: min(1560px, 90%);
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 22px;
+}
+
+footer .motto {
+  justify-self: start;
+}
+
+footer .contacts {
+  display: flex;
+  grid-column: auto;
+  grid-row: auto;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 38px);
+}
+
+footer .contacts [aria-label] {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+footer .contacts [aria-label] span {
+  display: inline;
+}
+
+footer .contacts [aria-label] svg {
+  display: none;
+}
+
+footer .sprite {
+  justify-self: end;
+  flex: none;
+  margin: 0 10px 0 0;
+}
+
+@media (max-width: 960px) {
+  footer .wrap {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 15px 12px;
+  }
+  footer .contacts {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  footer .sprite {
+    grid-row: 1;
+    grid-column: 2;
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 500px) {
+  footer .contacts {
+    gap: 7px 13px;
+  }
+  footer .contacts [aria-label] {
+    font-size: 15px;
+    padding: 3px;
+  }
+}
+
+.back-top {
+  bottom: calc(22px + env(safe-area-inset-bottom) + var(--footer-lift, 0px));
+}
+
+button.trailer {
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: 0;
+}
+
+button.trailer:hover span {
+  background: #b3f2d8;
+}
+
+@media (max-width: 810px) {
+  #hobbies:not(.collapsed) { padding-bottom: 76px; }
+}
+
+@media (max-width: 500px) {
+  footer .contacts {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+  }
+  footer .contacts .email {
+    grid-column: 1/-1;
+    justify-self: center;
+  }
 }

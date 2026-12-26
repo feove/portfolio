@@ -66,16 +66,20 @@ function projectMeta(project) {
   return school + (project.start ? (school ? " · " : "") + dates(project) : "");
 }
 
-function projectFooter(project) {
+function projectLanguages(project) {
   const icons = project.languages
     .map(
       (key) =>
         `<img src="media/lang/${key}.svg" alt="${languageNames[key]}" title="${languageNames[key]}">`,
     )
     .join("");
-  if (project.developing)
-    return `<span class="stats"><span></span><span class="langs">${icons}</span></span>`;
-  return `<span class="stats"><span class="loc" title="${tr("estimate")}" aria-label="${tr("estimate")} · ${project.estimatedLines}">${project.estimatedLines.toLocaleString(lang)} ${tr("lines")}</span><span class="langs">${icons}</span></span>`;
+  return `<span class="langs bordered-langs" aria-label="${tr("languages")}">${icons}</span>`;
+}
+
+function projectFooter(project) {
+  const icons = projectLanguages(project);
+  if (project.developing) return `<span class="stats"><span></span>${icons}</span>`;
+  return `<span class="stats"><span class="loc" title="${tr("estimate")}" aria-label="${tr("estimate")} · ${project.estimatedLines}">${project.estimatedLines.toLocaleString(lang)} ${tr("lines")}</span>${icons}</span>`;
 }
 
 function example(project) {
@@ -118,14 +122,26 @@ function projectGallery(project) {
 }
 
 function trailerPlayer(project) {
-  return project.trailer
-    ? `<h3>Treashunt · ${tr("trailer")}</h3>${
-        location.protocol === "file:"
-          ? `<a class="trailer" target="_blank" rel="noopener" href="https://youtu.be/${project.trailer}"><img src="media/trail.webp" alt=""><span>▶ ${tr("play")}</span></a>`
-          : `<iframe title="Treashunt · ${tr("trailer")}" src="https://www.youtube-nocookie.com/embed/${project.trailer}" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`
-      }`
-    : "";
+  if (!project.trailer) return "";
+  const content = `<img src="media/trail.webp" alt=""><span>▶ ${tr("play")}</span>`;
+  const play = location.protocol === "file:"
+    ? `<a class="trailer" target="_blank" rel="noopener" href="https://youtu.be/${project.trailer}">${content}</a>`
+    : `<button class="trailer" type="button" data-trailer="${project.trailer}" aria-label="${tr("play")} · Treashunt">${content}</button>`;
+  return `<h3>Treashunt · ${tr("trailer")}</h3>${play}`;
 }
+
+get("article").addEventListener("click", event => {
+  const trailer = event.target.closest("button[data-trailer]");
+  if (!trailer) return;
+  const player = document.createElement("iframe");
+  player.title = "Treashunt · " + tr("trailer");
+  player.src = "https://www.youtube-nocookie.com/embed/" + trailer.dataset.trailer + "?autoplay=1";
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.allow = "autoplay; fullscreen; picture-in-picture";
+  player.allowFullscreen = true;
+  trailer.replaceWith(player);
+  syncMusic();
+});
 
 function openPost(project) {
   get("article").innerHTML = `

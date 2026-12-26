@@ -2,7 +2,6 @@ const audioButtons = [...document.querySelectorAll("[data-audio]")];
 const music = get("#menu-music");
 let soundsEnabled = loadSetting("sounds") !== "off";
 let musicEnabled = loadSetting("music") !== "off";
-let audioUnlocked = false;
 let soundContext;
 
 music.volume = .10;
@@ -29,7 +28,7 @@ function syncMusic() {
   const trailerOpen = !!get("dialog[open] iframe");
   if (!musicEnabled || document.hidden || videoPlaying || trailerOpen) {
     music.pause();
-  } else if (audioUnlocked) {
+  } else {
     music.play().catch(() => {});
   }
 }
@@ -49,11 +48,11 @@ async function playClick(back = false) {
     tone.frequency.setValueAtTime(back ? 400 : 720, now);
     tone.frequency.setValueAtTime(back ? 240 : 440, now + .035);
     volume.gain.setValueAtTime(.001, now);
-    volume.gain.linearRampToValueAtTime(back ? .080 : .065, now + .006);
-    volume.gain.exponentialRampToValueAtTime(.001, now + .08);
+    volume.gain.linearRampToValueAtTime(back ? .17 : .19, now + .006);
+    volume.gain.exponentialRampToValueAtTime(.001, now + .105);
     tone.connect(volume).connect(soundContext.destination);
     tone.start(now);
-    tone.stop(now + .085);
+    tone.stop(now + .11);
     tone.onended = () => {
       tone.disconnect();
       volume.disconnect();
@@ -68,7 +67,6 @@ function isBackAction(target) {
 
 for (const button of audioButtons) {
   button.onclick = () => {
-    audioUnlocked = true;
     if (button.dataset.audio === "sound") {
       soundsEnabled = !soundsEnabled;
       saveSetting("sounds", soundsEnabled ? "on" : "off");
@@ -85,7 +83,6 @@ for (const button of audioButtons) {
 
 document.addEventListener("click", event => {
   if (!event.isTrusted) return;
-  audioUnlocked = true;
   const target = event.target.closest("button, a[href]");
   if (target?.matches("[data-audio]")) return;
   syncMusic();
@@ -97,10 +94,7 @@ document.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (!event.isTrusted) return;
   if (event.key === "Escape" && (get("dialog[open]") || get(".chooser.open"))) playClick(true);
-  if (!audioUnlocked && (event.key === "Enter" || event.key === " ")) {
-    audioUnlocked = true;
-    syncMusic();
-  }
+  syncMusic();
 });
 
 for (const name of ["play", "pause", "ended"]) {
@@ -113,3 +107,7 @@ for (const modal of document.querySelectorAll("dialog")) {
   modal.addEventListener("close", () => requestAnimationFrame(syncMusic));
 }
 document.addEventListener("visibilitychange", syncMusic);
+document.addEventListener("pointerup", event => {
+  if (event.isTrusted && !event.target.closest("[data-audio]")) syncMusic();
+}, {passive:true});
+syncMusic();

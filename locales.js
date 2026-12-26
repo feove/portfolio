@@ -1,4 +1,11 @@
 const messages = {
+  hobbies: { en: "Hobbies", fr: "Loisirs", de: "Hobbys", zh: "兴趣爱好" },
+  guitar: { en: "Guitar", fr: "Guitare", de: "Gitarre", zh: "吉他" },
+  programming: { en: "Programming", fr: "Programmation", de: "Programmieren", zh: "编程" },
+  badminton: { en: "Badminton", fr: "Badminton", de: "Badminton", zh: "羽毛球" },
+  editing: { en: "Video editing", fr: "Montage vidéo", de: "Videoschnitt", zh: "视频剪辑" },
+  puzzle: { en: "Puzzle games", fr: "Jeux de logique", de: "Rätselspiele", zh: "益智游戏" },
+  detector: { en: "Metal detecting", fr: "Détection de métaux", de: "Metalldetektion", zh: "金属探测" },
   muteMusic: { en: "Pause music", fr: "Couper la musique", de: "Musik pausieren", zh: "暂停音乐" },
   enableMusic: { en: "Play music", fr: "Écouter la musique", de: "Musik abspielen", zh: "播放音乐" },
   cvBack: { en: "Back", fr: "Retour", de: "Zurück", zh: "返回" },

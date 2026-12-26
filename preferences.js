@@ -66,7 +66,7 @@ function translatePage() {
   get("dialog form button").setAttribute("aria-label", tr("close"));
   get(".sprite").setAttribute("aria-label", tr("found"));
   get("#categories").setAttribute("aria-label", tr("projects"));
-  for (const key of ["projects", "experience", "me"]) {
+  for (const key of ["me"]) {
     const link = get('nav > a[href="#' + key + '"]');
     link.querySelector("span").textContent = tr(key);
     link.title = tr(key);
@@ -76,6 +76,7 @@ function translatePage() {
     ".heading h2": "projects",
     "#experience h2": "timeline",
     "#me h2": "me",
+    "#hobbies-title": "hobbies",
     "#interview-caption": "album",
     "#interview-project span": "viewProject",
     ".eyebrow": "subtitle",
@@ -83,9 +84,19 @@ function translatePage() {
     ".intro p+p": "location",
     ".sprite span": "found",
     ".motto p": "quote",
-    ".contacts b": "contact",
   };
   for (const [selector, key] of Object.entries(labels)) get(selector).textContent = tr(key);
+  document.querySelectorAll("[data-hobby]").forEach(label => {
+    label.textContent = tr(label.dataset.hobby);
+  });
+  const duration = new Intl.NumberFormat(lang, {
+    style: "unit",
+    unit: "year",
+    unitDisplay: "long"
+  });
+  document.querySelectorAll("[data-years]").forEach(label => {
+    label.textContent = duration.format(Number(label.dataset.years));
+  });
   const timeline = ["un", "dorset", "epita", "chaussea"];
   document.querySelectorAll(".timeline li").forEach((row, index) => {
     const key = timeline[index];

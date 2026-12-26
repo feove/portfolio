@@ -23,3 +23,5 @@ Edit profile responses in `chat.js`, Spanish replies and language detection in `
 The CV viewer uses local page previews and clickable PDF annotations. Regenerate them after editing the PDFs with `python cv/render_previews.py` (PyMuPDF and Pillow). The original PDFs remain downloadable.
 
 The background music is an original instrumental loop; music and interface sounds can be switched independently. To regenerate the track, run `python tools/compose_music.py` (NumPy and FFmpeg).
+
+“Quiet Orbit” is the original instrumental loop generated for this portfolio with AI assistance. The pixel art hobby sprites and smooth LS favicon are original assets. Regenerate them with `python tools/draw_pixel_art.py` (Pillow).

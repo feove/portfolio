@@ -97,7 +97,8 @@ function selectCategory(category) {
 const sections = [
   ["projects", ".heading", "#collection"],
   ["me", "h2", ".album"],
-  ["chat", ".chat-intro", ".console, .chat-intro p, .chat-intro a"]
+  ["chat", "h2", ".console, .chat-intro p, .chat-intro a"],
+  ["hobbies", "h2", ".hobby-grid"]
 ].map(([id, header, content]) => {
   const section = get("#" + id);
   const original = get("#fold");
@@ -124,7 +125,7 @@ const sections = [
     for (const item of items) item.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     const label = open ? ["Collapse", "Replier", "Einklappen", "收起"] : ["Expand", "Déplier", "Ausklappen", "展开"];
-    const name = {projects:tr("projects"),me:tr("me"),chat:chatText("title")};
+    const name = {projects:tr("projects"),me:tr("me"),chat:chatText("title"),hobbies:tr("hobbies")};
     button.title = label[languages.indexOf(lang)] + " · " + name[id];
     button.setAttribute("aria-label", button.title);
   }
@@ -210,9 +211,14 @@ const backTop = get(".back-top");
 
 function updateBackTop() {
   backTop.classList.toggle("visible", window.scrollY > 320);
+  const footer = get("footer").getBoundingClientRect();
+  const visible = Math.min(footer.height, Math.max(0, innerHeight - footer.top));
+  backTop.style.setProperty("--footer-lift", visible + "px");
 }
 
 window.addEventListener("scroll", updateBackTop, { passive: true });
+window.addEventListener("resize", updateBackTop);
+new ResizeObserver(updateBackTop).observe(get("footer"));
 updateBackTop();
 
 get("#interview-project").onclick = () => {

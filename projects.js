@@ -344,10 +344,9 @@ const projects = [
     },
     estimatedLines: 6300,
     languages: ["zig"],
-    duration: "7 months",
     category: "Games",
-    start: "2025-01",
-    end: "2026-07",
+    start: "2025-02",
+    end: "2025-09",
     skills: "Zig · raylib · GitHub Actions",
     summary:
       "A solo puzzle platformer built in Zig, from movement physics to cross-platform builds.",
