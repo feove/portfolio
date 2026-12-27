@@ -58,9 +58,10 @@ function translatePage() {
   const topLink = get(".back-top");
   topLink.title = tr("backTop");
   topLink.setAttribute("aria-label", topLink.title);
-  const email = get("nav .email");
-  email.title = tr("copyEmail");
-  email.setAttribute("aria-label", email.title + " · " + email.querySelector("span").textContent);
+  for (const email of document.querySelectorAll("button.email")) {
+    email.title = tr("copyEmail");
+    email.setAttribute("aria-label", email.title + " · " + email.querySelector("span").textContent);
+  }
   drawHistory();
   get("#locale").setAttribute("aria-label", tr("language"));
   get("dialog form button").setAttribute("aria-label", tr("close"));
@@ -74,7 +75,8 @@ function translatePage() {
   }
   const labels = {
     ".heading h2": "projects",
-    "#experience h2": "timeline",
+    "#education h2": "education",
+    "#experience h2": "experience",
     "#me h2": "me",
     "#hobbies-title": "hobbies",
     "#interview-caption": "album",
@@ -97,9 +99,8 @@ function translatePage() {
   document.querySelectorAll("[data-years]").forEach(label => {
     label.textContent = duration.format(Number(label.dataset.years));
   });
-  const timeline = ["un", "dorset", "epita", "chaussea"];
-  document.querySelectorAll(".timeline li").forEach((row, index) => {
-    const key = timeline[index];
+  document.querySelectorAll(".timeline li").forEach(row => {
+    const key = row.dataset.entry;
     if (key === "un") row.querySelector("time").textContent = tr("since");
     if (key === "epita") row.querySelector("time").textContent = tr("graduation");
     row.querySelector("h3 span").textContent = tr(key) + " ↗";

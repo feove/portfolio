@@ -15,6 +15,7 @@ function showCv(code, scroll = true) {
   get("#me video").pause();
   if (dialog.open) dialog.close();
   document.body.classList.add("cv-open");
+  selectTrack(secondMusic);
   cvScreen.hidden = false;
   cvBack.querySelector("span").textContent = tr("cvBack");
   cvDownload.querySelector("span").textContent = tr("cvDownload");
@@ -61,6 +62,7 @@ function closeCv() {
   openCvLanguage = null;
   cvScreen.hidden = true;
   document.body.classList.remove("cv-open");
+  selectTrack(music);
   cvPages.replaceChildren();
   requestAnimationFrame(() => {
     window.scrollTo(0, storedScroll);

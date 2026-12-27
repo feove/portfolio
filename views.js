@@ -160,6 +160,7 @@ function openPost(project) {
     ${project.snippet ? `<h3>${tr("sample")}</h3>${example({ example: project.snippet })}` : ""}
     `;
   dialog.showModal();
+  selectTrack(music);
   dialog.scrollTop = 0;
 }
 

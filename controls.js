@@ -125,12 +125,7 @@ window.addEventListener("resize", updateScrollbar);
 new ResizeObserver(updateScrollbar).observe(document.body);
 document.documentElement.classList.add("custom-scroll");
 
-const emailButton = get("nav .email");
-const emailLabel = emailButton.querySelector("span");
-const feedback = emailButton.querySelector(".copy-status");
-let feedbackTimer;
-
-async function copyAddress() {
+async function copyAddress(emailLabel) {
   try {
     await navigator.clipboard.writeText(emailLabel.textContent);
     return true;
@@ -147,13 +142,27 @@ async function copyAddress() {
   }
 }
 
-emailButton.addEventListener("click", async () => {
-  const copied = await copyAddress();
-  clearTimeout(feedbackTimer);
-  feedback.textContent = tr(copied ? "copied" : "copyFailed");
-  emailButton.classList.toggle("copied", copied);
-  feedbackTimer = setTimeout(() => {
-    feedback.textContent = "";
-    emailButton.classList.remove("copied");
-  }, 1900);
+for (const button of document.querySelectorAll("button.email")) {
+  const label = button.querySelector("span");
+  const status = button.querySelector(".copy-status");
+  let timer;
+
+  button.addEventListener("click", async () => {
+    const copied = await copyAddress(label);
+    clearTimeout(timer);
+    status.textContent = tr(copied ? "copied" : "copyFailed");
+    button.classList.toggle("copied", copied);
+    timer = setTimeout(() => {
+      status.textContent = "";
+      button.classList.remove("copied");
+    }, 1900);
+  });
+}
+
+const banner = get(".banner");
+banner.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch") return;
+  const box = banner.getBoundingClientRect();
+  banner.style.setProperty("--orbit-x", (event.clientX - box.left) + "px");
+  banner.style.setProperty("--orbit-y", (event.clientY - box.top) + "px");
 });

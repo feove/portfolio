@@ -1503,6 +1503,7 @@ time {
 }
 
 #me:focus,
+#education:focus,
 #experience:focus,
 #projects:focus {
   outline: none;
@@ -2134,7 +2135,7 @@ article .example {
   }
 }
 
-.contacts [aria-label] svg {
+.contacts a[aria-label] svg {
   display: none;
 }
 @media (max-width: 590px) {
@@ -2142,15 +2143,15 @@ article .example {
     flex-wrap: nowrap;
     gap: 6px;
   }
-  .contacts [aria-label] span {
+  .contacts a[aria-label] span {
     display: none;
   }
-  .contacts [aria-label] svg {
+  .contacts a[aria-label] svg {
     display: block;
     width: 20px;
     height: 20px;
   }
-  .contacts [aria-label] {
+  .contacts a[aria-label] {
     padding: 5px;
   }
   .contacts .email {
@@ -2201,7 +2202,7 @@ nav .email span:first-of-type {
   z-index: 2;
   pointer-events: none;
 }
-nav .copied .copy-status {
+button.email.copied .copy-status {
   inset: 0;
   display: grid;
   place-content: center;
@@ -2222,7 +2223,7 @@ nav .copied .copy-status {
   letter-spacing: -0.045em;
   margin-bottom: 36px;
 }
-#experience h2:before {
+:is(#education, #experience) h2:before {
   content: "";
   flex: none;
   width: 1.25em;
@@ -2898,7 +2899,7 @@ body.cv-open > :is(header, main, footer, .back-top) {
   opacity: .65;
 }
 
-main :is(#experience, #projects, #me, #chat, #hobbies) h2 {
+main :is(#education, #experience, #projects, #me, #chat, #hobbies) h2 {
   display: block;
   font: normal clamp(21px, 2.4vw, 30px)/1.35 Pixel, DM, sans-serif;
   letter-spacing: 0;
@@ -2907,19 +2908,23 @@ main :is(#experience, #projects, #me, #chat, #hobbies) h2 {
   color: var(--ink);
 }
 
-main #experience h2 {
+main :is(#education, #experience) h2 {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 41px;
 }
 
-#experience h2:before {
+:is(#education, #experience) h2:before {
   content: "";
   flex: none;
   width: 1.2em;
   height: 1.2em;
   background: url("media/case.svg") center / contain no-repeat;
+}
+
+#education h2:before {
+  background-image: url("media/cap.svg");
 }
 
 #chat .chat-intro h2 {
@@ -2934,7 +2939,7 @@ main #experience h2 {
   margin-bottom: 0;
 }
 
-html[lang="zh"] main :is(#experience, #projects, #me, #chat, #hobbies) h2 {
+html[lang="zh"] main :is(#education, #experience, #projects, #me, #chat, #hobbies) h2 {
   font-family: Pixel, DM, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   font-size: clamp(23px, 2.8vw, 32px);
 }
@@ -2950,7 +2955,7 @@ nav.wrap {
 }
 
 nav .brand {
-  margin-right: auto;
+  margin-right: 0;
   order: 0;
 }
 
@@ -2973,7 +2978,7 @@ nav .nav-controls {
 
 @media (max-width: 1120px) {
   nav.wrap { gap: 8px; justify-content: flex-end; }
-  nav .brand { flex: 1 1 auto; }
+  nav .brand { flex: 0 0 auto; }
   nav .email { margin-inline: auto; }
 }
 
@@ -3147,8 +3152,10 @@ footer .wrap {
   column-gap: 22px;
 }
 
+footer .motto p { text-wrap: balance; }
+
 footer .motto {
-  justify-self: start;
+  justify-self: stretch;
 }
 
 footer .contacts {
@@ -3160,16 +3167,16 @@ footer .contacts {
   gap: clamp(16px, 2.4vw, 38px);
 }
 
-footer .contacts [aria-label] {
+footer .contacts a[aria-label] {
   font-size: 17px;
   font-weight: 700;
 }
 
-footer .contacts [aria-label] span {
+footer .contacts a[aria-label] span {
   display: inline;
 }
 
-footer .contacts [aria-label] svg {
+footer .contacts a[aria-label] svg {
   display: none;
 }
 
@@ -3199,7 +3206,7 @@ footer .sprite {
   footer .contacts {
     gap: 7px 13px;
   }
-  footer .contacts [aria-label] {
+  footer .contacts a[aria-label] {
     font-size: 15px;
     padding: 3px;
   }
@@ -3233,5 +3240,72 @@ button.trailer:hover span {
   footer .contacts .email {
     grid-column: 1/-1;
     justify-self: center;
+  }
+}
+
+footer button.email {
+  position: relative;
+  color: var(--ink);
+  background: var(--panel);
+  font-weight: 700;
+}
+
+footer button.email svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.timeline [data-entry="salle"] img {
+  width: 58px;
+  background: white;
+  border-radius: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vortex {
+    position: absolute;
+    pointer-events: none;
+    left: var(--orbit-x, 50%);
+    top: var(--orbit-y, 50%);
+    width: clamp(44px, 6vw, 84px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #020409 52%, #13252d 57%, #abffed 60%, transparent 66%);
+    box-shadow: 0 0 26px #7dded34d;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2);
+    transition: transform .45s ease, opacity .35s;
+  }
+
+  .banner:hover .vortex {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .vortex::before, .vortex::after {
+    content: "";
+    position: absolute;
+    inset: -43%;
+    border-radius: 50%;
+    background: conic-gradient(transparent, #85f4db, white, transparent 48%, #ffa45c, #fff6c4, transparent);
+    mask: radial-gradient(closest-side, transparent 71%, black 80%, transparent 95%);
+    animation: orbit 3.2s linear infinite paused;
+  }
+
+  .vortex::after {
+    inset: -20%;
+    animation-duration: 1.9s;
+  }
+
+  .banner:hover .vortex::before, .banner:hover .vortex::after {
+    animation-play-state: running;
+  }
+
+  @keyframes orbit {
+    from { transform: rotate(-18deg) scaleY(.24) rotate(0deg); }
+    to { transform: rotate(-18deg) scaleY(.24) rotate(360deg); }
   }
 }

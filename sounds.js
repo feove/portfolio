@@ -1,10 +1,53 @@
 const audioButtons = [...document.querySelectorAll("[data-audio]")];
 const music = get("#menu-music");
+const secondMusic = get("#second-music");
 let soundsEnabled = loadSetting("sounds") !== "off";
 let musicEnabled = loadSetting("music") !== "off";
 let soundContext;
 
-music.volume = .10;
+const playlist = [music, secondMusic];
+let currentTrack = music;
+let fadeFrame;
+let fadeStart;
+let fadeLength;
+let startVolumes;
+
+for (const track of playlist) {
+  track.volume = 0;
+  track.addEventListener("timeupdate", () => {
+    const length = Number.isFinite(track.duration) ? track.duration : (track === music ? 60 : 48);
+    if (track !== currentTrack || track.paused || length - track.currentTime > 2.5) return;
+    advanceTrack();
+  });
+  track.addEventListener("ended", () => {
+    if (track === currentTrack) advanceTrack();
+  });
+}
+
+function advanceTrack() {
+  const next = currentTrack === music ? secondMusic : music;
+  next.currentTime = 0;
+  selectTrack(next, 2500);
+}
+
+function selectTrack(track, duration = 900) {
+  if (track === currentTrack) return;
+  currentTrack = track;
+  cancelAnimationFrame(fadeFrame);
+  fadeFrame = null;
+  if (track.ended || track.duration - track.currentTime < 3) track.currentTime = 0;
+  syncMusic(duration);
+}
+
+function fadeTracks(now) {
+  const progress = Math.min(1, Math.max(0, (now - fadeStart) / fadeLength));
+  playlist.forEach((track, index) => {
+    const target = track === currentTrack ? .10 : 0;
+    track.volume = startVolumes[index] * (1 - progress) + target * progress;
+    if (progress === 1 && target === 0) track.pause();
+  });
+  fadeFrame = progress < 1 ? requestAnimationFrame(fadeTracks) : null;
+}
 
 function updateSoundButton() {
   for (const button of audioButtons) {
@@ -23,14 +66,25 @@ function updateSoundButton() {
   }
 }
 
-function syncMusic() {
+function syncMusic(duration = 700) {
   const videoPlaying = [...document.querySelectorAll("video")].some(video => !video.paused && !video.ended);
-  const trailerOpen = !!get("dialog[open] iframe");
-  if (!musicEnabled || document.hidden || videoPlaying || trailerOpen) {
-    music.pause();
-  } else {
-    music.play().catch(() => {});
+  if (!musicEnabled || document.hidden || videoPlaying || get("dialog[open] iframe")) {
+    cancelAnimationFrame(fadeFrame);
+    fadeFrame = null;
+    for (const track of playlist) {
+      track.pause();
+      track.volume = 0;
+    }
+    return;
   }
+
+  if (!currentTrack.paused && (fadeFrame || (currentTrack.volume === .10 && playlist.every(track => track === currentTrack || track.paused)))) return;
+  cancelAnimationFrame(fadeFrame);
+  startVolumes = playlist.map(track => track.volume);
+  fadeLength = typeof duration === "number" ? duration : 700;
+  fadeStart = performance.now();
+  if (currentTrack.paused) currentTrack.play().catch(() => {});
+  fadeFrame = requestAnimationFrame(fadeTracks);
 }
 
 async function playClick(back = false) {
@@ -88,7 +142,7 @@ document.addEventListener("click", event => {
   syncMusic();
   if (target && !target.disabled) playClick(isBackAction(target));
   else if (event.target.matches("dialog[open]") || event.target.closest("#viewer") && event.target !== enlarged) playClick(true);
-  requestAnimationFrame(syncMusic);
+  requestAnimationFrame(() => syncMusic());
 }, true);
 
 document.addEventListener("keydown", event => {
@@ -104,7 +158,7 @@ for (const name of ["play", "pause", "ended"]) {
 }
 
 for (const modal of document.querySelectorAll("dialog")) {
-  modal.addEventListener("close", () => requestAnimationFrame(syncMusic));
+  modal.addEventListener("close", () => requestAnimationFrame(() => syncMusic()));
 }
 document.addEventListener("visibilitychange", syncMusic);
 document.addEventListener("pointerup", event => {

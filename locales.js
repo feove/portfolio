@@ -72,17 +72,20 @@ const messages = {
     de: "Projekte",
     zh: "项目",
   },
-  experience: {
-    en: "Experience",
-    fr: "Parcours",
-    de: "Erfahrung",
-    zh: "经历",
+  education: { en: "Educations", fr: "Formations", de: "Ausbildung", zh: "教育经历" },
+  experience: { en: "Experiences", fr: "Expériences", de: "Berufserfahrung", zh: "工作经历" },
+  salle: { en: "De La Salle · Metz, France", fr: "De La Salle · Metz, France", de: "De La Salle · Metz, Frankreich", zh: "De La Salle 高中 · 法国梅斯" },
+  salleRole: {
+    en: "Mathematics and physics · Advanced mathematics elective",
+    fr: "Spécialités mathématiques et physique-chimie · Option maths expertes",
+    de: "Schwerpunkte Mathematik und Physik · Wahlfach höhere Mathematik",
+    zh: "主修数学和物理，选修进阶数学"
   },
-  timeline: {
-    en: "Experience & education",
-    fr: "Expérience et formation",
-    de: "Erfahrung und Ausbildung",
-    zh: "实习与教育经历",
+  salleStory: {
+    en: "I finished high school at De La Salle and went on to study computer science at EPITA.",
+    fr: "Après mon bac à De La Salle, j’ai intégré l’EPITA pour étudier l’informatique.",
+    de: "Nach meinem Schulabschluss an der De La Salle begann ich mein Informatikstudium an der EPITA.",
+    zh: "我在 De La Salle 完成高中学业后，进入 EPITA 学习计算机科学。"
   },
   subtitle: {
     en: "AI engineering · EPITA Lyon",
@@ -217,10 +220,10 @@ const messages = {
     zh: "你找到我了！",
   },
   quote: {
-    en: "“You mustn’t be afraid to dream a little bigger, darling.”",
-    fr: "« Il ne faut pas avoir peur de rêver un peu plus grand, mon cher. »",
-    de: "„Du darfst keine Angst haben, ein bisschen größer zu träumen, mein Lieber.“",
-    zh: "“亲爱的，别害怕把梦想放大一点。”",
+    en: "“You must not be afraid to dream a little bigger”",
+    fr: "« Il ne faut pas avoir peur de rêver un peu plus grand. »",
+    de: "„Du darfst keine Angst haben, ein bisschen größer zu träumen.“",
+    zh: "“别害怕把梦想放大一点。”",
   },
   dark: {
     en: "Dark mode",
