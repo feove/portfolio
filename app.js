@@ -46,6 +46,7 @@ function projectCard(item) {
 const preferred = [
   "Brainix Runner",
   "Treashunt",
+  "Toodix",
   "Zig Sudoku",
   "Ping",
   "Sendix",

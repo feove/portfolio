@@ -1,5 +1,82 @@
 const projects = [
   {
+    title: "Toodix",
+    team: 1,
+    bytes: {
+      Python: 45593,
+      Makefile: 401,
+      Dockerfile: 318,
+    },
+    estimatedLines: 1800,
+    languages: ["python"],
+    category: "Tools",
+    start: "2026-12",
+    end: "2027-01",
+    skills: "Python · Linux · Markdown",
+    summary: "Prioritize tasks in the Linux terminal and save them in a single Markdown file.",
+    story:
+      "I built Toodix to manage my tasks without leaving the terminal. Pending tasks sit on the left and completed tasks on the right. Both lists show the highest priorities first.",
+    detail:
+      "Press Space to mark several tasks, then Enter to finish them together. Toodix updates the progress bar and saves each task as a Markdown checkbox with a priority from 1 to 10.",
+    learned:
+      "Changing a priority can move a task to another row. I learned to keep the cursor on the task I just edited by finding it again after sorting.",
+    steps: [
+      "Draw two lists that resize with the terminal.",
+      "Add keyboard shortcuts for editing, completing and reopening tasks.",
+      "Save both lists to a temporary file before replacing the previous Markdown file.",
+    ],
+    images: ["toodix.webp"],
+    captions: ["Toodix with three tasks pending, two completed and 40% progress"],
+    repo: "toodix",
+    translations: {
+      fr: {
+        summary: "Classer ses tâches par priorité dans le terminal Linux et les enregistrer dans un seul fichier Markdown.",
+        story:
+          "J’ai créé Toodix pour gérer mes tâches sans quitter le terminal. Les tâches à faire s’affichent à gauche et les tâches terminées à droite. Dans chaque liste, les plus urgentes apparaissent en premier.",
+        detail:
+          "La touche Espace permet de sélectionner plusieurs tâches et Entrée de les terminer ensemble. Toodix met à jour la barre de progression et enregistre chaque tâche dans un fichier Markdown avec une case à cocher et une priorité de 1 à 10.",
+        learned:
+          "Une tâche peut changer de ligne quand je modifie sa priorité. J’ai appris à la retrouver après le tri pour que le curseur reste sur la tâche que je viens de modifier.",
+        steps: [
+          "Afficher deux listes qui s’adaptent à la taille du terminal.",
+          "Ajouter des raccourcis clavier pour modifier, terminer et rouvrir les tâches.",
+          "Écrire les deux listes dans un fichier temporaire avant de remplacer le fichier Markdown.",
+        ],
+        captions: ["Toodix avec trois tâches à faire, deux terminées et une progression de 40 %"],
+      },
+      de: {
+        summary: "Aufgaben im Linux-Terminal priorisieren und in einer einzigen Markdown-Datei speichern.",
+        story:
+          "Mit Toodix kann ich meine Aufgaben direkt im Terminal verwalten. Links stehen die offenen Aufgaben, rechts die erledigten. In beiden Listen stehen die wichtigsten Aufgaben ganz oben.",
+        detail:
+          "Mit der Leertaste markiere ich mehrere Aufgaben und mit der Eingabetaste schließe ich sie gemeinsam ab. Toodix aktualisiert den Fortschrittsbalken und speichert jede Aufgabe mit einem Kontrollkästchen und einer Priorität von 1 bis 10 in Markdown.",
+        learned:
+          "Wenn ich die Priorität ändere, kann eine Aufgabe die Zeile wechseln. Ich habe gelernt, sie nach dem Sortieren wiederzufinden, damit der Cursor auf der bearbeiteten Aufgabe bleibt.",
+        steps: [
+          "Zwei Listen an die Größe des Terminals anpassen.",
+          "Tastenkürzel zum Bearbeiten, Abschließen und Wiederöffnen von Aufgaben einrichten.",
+          "Beide Listen in eine temporäre Datei schreiben und dann die bisherige Markdown-Datei ersetzen.",
+        ],
+        captions: ["Toodix mit drei offenen und zwei erledigten Aufgaben bei 40 % Fortschritt"],
+      },
+      zh: {
+        summary: "在 Linux 终端里按优先级管理任务，所有任务都保存在同一个 Markdown 文件中。",
+        story:
+          "我开发了 Toodix，这样就能在终端里直接管理任务。左边是待办任务，右边是已完成的任务。两个列表都把优先级最高的任务排在最前面。",
+        detail:
+          "用空格键逐个选中多项任务，再按回车键就能一次将它们标记为已完成。Toodix 会更新进度条，并在 Markdown 文件中为每项任务记录一个复选框和 1 到 10 的优先级。",
+        learned:
+          "修改优先级后，任务可能会移到另一行。我学会了在排序后重新定位刚编辑的任务，让光标跟着它移动。",
+        steps: [
+          "绘制两个随终端窗口大小自动调整的列表。",
+          "添加快捷键，用于编辑、完成和重新打开任务。",
+          "先将两个列表写入临时文件，再用它替换原来的 Markdown 文件。",
+        ],
+        captions: ["Toodix 显示三项待办任务和两项已完成任务，进度为 40%"],
+      },
+    },
+  },
+  {
     title: "Sendix",
     video: "sendix.mp4",
     team: 1,

@@ -102,7 +102,7 @@ async function playClick(back = false) {
     tone.frequency.setValueAtTime(back ? 400 : 720, now);
     tone.frequency.setValueAtTime(back ? 240 : 440, now + .035);
     volume.gain.setValueAtTime(.001, now);
-    volume.gain.linearRampToValueAtTime(back ? .17 : .19, now + .006);
+    volume.gain.linearRampToValueAtTime(back ? .14 : .15, now + .006);
     volume.gain.exponentialRampToValueAtTime(.001, now + .105);
     tone.connect(volume).connect(soundContext.destination);
     tone.start(now);

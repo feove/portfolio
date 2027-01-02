@@ -158,11 +158,3 @@ for (const button of document.querySelectorAll("button.email")) {
     }, 1900);
   });
 }
-
-const banner = get(".banner");
-banner.addEventListener("pointermove", event => {
-  if (event.pointerType === "touch") return;
-  const box = banner.getBoundingClientRect();
-  banner.style.setProperty("--orbit-x", (event.clientX - box.left) + "px");
-  banner.style.setProperty("--orbit-y", (event.clientY - box.top) + "px");
-});

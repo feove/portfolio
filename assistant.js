@@ -56,6 +56,7 @@ const studies = {
 };
 
 const spanishProjects = {
+  "Toodix": "Creé Toodix para gestionar tareas con el teclado desde la terminal de Linux. Muestra las tareas pendientes y completadas en dos columnas y las guarda en un único archivo Markdown.",
   "Sendix": "Creé Sendix para pasar archivos, imágenes y código del móvil al ordenador sin enviármelos por correo. Se pueden conectar los dispositivos con un código QR o un patrón de puntos.",
   "Linux-Hantype": "Creé Linux-Hantype para escribir chino sin conexión en Linux. Divide el pinyin en sílabas y muestra sugerencias mediante IBus.",
   "Brainix Runner": "Desarrollé un juego de plataformas en Zig con raylib. Programé los saltos y las colisiones, y automaticé las versiones para Linux, Windows y macOS.",
