@@ -43,22 +43,25 @@ function projectCard(item) {
   return card;
 }
 
-const preferred = [
-  "Brainix Runner",
-  "Treashunt",
-  "Toodix",
-  "Zig Sudoku",
-  "Ping",
-  "Sendix",
-  "Iboren Mod",
-  "Linux-Hantype",
-  "Iboren Website",
-  "NeuroTraffic",
-];
+const preferred = {
+  All: [
+    "Brainix Runner",
+    "Treashunt",
+    "Linux-Hantype",
+    "Zig Sudoku",
+    "Ping",
+    "Sendix",
+    "Iboren Mod",
+    "Toodix",
+    "Iboren Website",
+    "NeuroTraffic",
+  ],
+  Tools: ["Linux-Hantype", "Sendix", "Toodix"],
+};
 
-function rank(project) {
-  const index = preferred.indexOf(project.title);
-  return index < 0 ? preferred.length : index;
+function rank(project, order) {
+  const index = order.indexOf(project.title);
+  return index < 0 ? order.length : index;
 }
 
 const cardObserver =
@@ -80,10 +83,11 @@ function selectCategory(category) {
     button.setAttribute("aria-pressed", button.value === category);
   }
 
+  const order = preferred[category] || [];
   const visible = projects
     .filter((item) => category === "All" || item.category === category)
     .sort((a, b) => {
-      const priority = category === "All" ? rank(a) - rank(b) : 0;
+      const priority = rank(a, order) - rank(b, order);
       return priority || (b.end || "").localeCompare(a.end || "");
     });
 
